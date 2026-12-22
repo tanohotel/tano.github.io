@@ -1,0 +1,427 @@
+<!-- ... existing code ... -->
+<body id="top" class="bg-tano-cream text-tano-ink min-h-screen flex flex-col selection:bg-tano-amber/30 selection:text-tano-wood">
+
+  <!-- 頂部導覽列（日系微笑拼接風格） -->
+<!-- ... existing code ... -->
+        <button id="btnOpenFavorites" type="button" class="relative inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 rounded-2xl bg-tano-warm text-tano-wood font-bold text-xs sm:text-sm border-2 border-tano-softBorder hover:bg-tano-amber/20 transition-all cursor-pointer">
+          <span>💛</span>
+          <span class="hidden sm:inline">收藏清單</span>
+          <span id="favBadgeCount" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-tano-amber text-white text-[10px] sm:text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主視覺 Hero 區（日系散策與微笑巧思） -->
+<!-- ... existing code ... -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${tagsHtml}
+            </div>
+
+            <p class="text-xs sm:text-sm text-tano-ink leading-relaxed mb-3">
+              ${escapeHtml(item.signature)}
+            </p>
+
+            <div class="space-y-1.5 text-xs text-tano-woodLight bg-tano-cream/80 border border-tano-softBorder/80 rounded-2xl p-2.5">
+              <div class="flex items-start gap-1.5">
+                <span class="shrink-0">📍</span>
+                <span class="break-words">${escapeHtml(item.address)}</span>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="shrink-0">🕒</span>
+                <span class="break-words">${escapeHtml(item.hoursText)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-tano-softBorder space-y-2.5">
+            ${articleBoxHtml}
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <a href="${escapeHtml(item.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name + ' ' + item.address)))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-tano-cream hover:bg-tano-warm text-tano-wood font-bold border border-tano-softBorder transition-colors">
+                <span>🗺️</span>
+                <span>Google 地圖</span>
+              </a>
+              <span class="text-[11px] text-tano-woodLight font-medium">步行/交通可達</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // 渲染主內容區塊（依目前分頁與夜市子分類顯示）
+    function renderRestaurants() {
+      try {
+        const list = getFilteredRestaurants();
+        const isNightTab = state.activeTab === 'nightmarket' || state.activeTab === 'streetfood';
+
+        // 切換夜市子篩選列顯示狀態
+        if (nightMarketSubBar) {
+          if (state.activeTab === 'nightmarket') {
+            nightMarketSubBar.classList.remove('hidden');
+          } else {
+            nightMarketSubBar.classList.add('hidden');
+          }
+        }
+
+        // 更新搜尋結果提示橫幅
+        const hasSearchOrFilter = Boolean(state.searchQuery.trim()) || state.activeTab !== 'all' || (state.activeTab === 'nightmarket' && state.nightSubFilter !== 'all');
+        if (searchResultBanner && searchResultText) {
+          if (hasSearchOrFilter) {
+            const tabLabel = TABS.find(t => t.id === state.activeTab)?.label || '全部美食';
+            const subLabel = state.activeTab === 'nightmarket' && state.nightSubFilter !== 'all'
+              ? ` · ${NIGHT_SUBFILTERS.find(s => s.id === state.nightSubFilter)?.label || ''}`
+              : '';
+            const queryLabel = state.searchQuery.trim() ? `「${state.searchQuery.trim()}」` : '';
+            searchResultText.innerHTML = `目前顯示 <strong class="text-tano-wood">${escapeHtml(tabLabel + subLabel)}</strong>${queryLabel ? ` 搜尋 <strong class="text-tano-amber">${escapeHtml(queryLabel)}</strong>` : ''}，共 <strong class="text-tano-wood">${list.length}</strong> 間店家`;
+            searchResultBanner.classList.remove('hidden');
+          } else {
+            searchResultBanner.classList.add('hidden');
+          }
+        }
+
+        // 清空容器
+        if (restaurantGrid) restaurantGrid.innerHTML = '';
+        if (nightMarketGrid) nightMarketGrid.innerHTML = '';
+        if (emptyState) emptyState.classList.add('hidden');
+
+        if (!list.length) {
+          if (restaurantSection) restaurantSection.classList.add('hidden');
+          if (nightMarketSection) nightMarketSection.classList.add('hidden');
+          if (emptyState) emptyState.classList.remove('hidden');
+          return;
+        }
+
+        if (state.activeTab === 'nightmarket') {
+          if (restaurantSection) restaurantSection.classList.add('hidden');
+          if (nightMarketSection) nightMarketSection.classList.remove('hidden');
+          if (nightMarketSectionTitle) {
+            const subObj = NIGHT_SUBFILTERS.find(s => s.id === state.nightSubFilter);
+            nightMarketSectionTitle.textContent = subObj && state.nightSubFilter !== 'all'
+              ? `${subObj.label} 精選攤位`
+              : '夜市＆宵夜精選攤位';
+          }
+          if (nightMarketCountBadge) nightMarketCountBadge.textContent = `${list.length} 攤`;
+          if (nightMarketGrid) {
+            nightMarketGrid.innerHTML = list.map((item, idx) => createCardHtml(item, idx, true)).join('');
+          }
+        } else if (state.activeTab === 'streetfood') {
+          if (restaurantSection) restaurantSection.classList.add('hidden');
+          if (nightMarketSection) nightMarketSection.classList.remove('hidden');
+          if (nightMarketSectionTitle) nightMarketSectionTitle.textContent = '路邊小吃攤精選';
+          if (nightMarketCountBadge) nightMarketCountBadge.textContent = `${list.length} 攤`;
+          if (nightMarketGrid) {
+            nightMarketGrid.innerHTML = list.map((item, idx) => createCardHtml(item, idx, true)).join('');
+          }
+        } else if (state.activeTab === 'all') {
+          const nightItems = list.filter(item => item.category === 'nightmarket' || item.category === 'streetfood');
+          const mainItems = list.filter(item => item.category !== 'nightmarket' && item.category !== 'streetfood');
+
+          if (restaurantSection) {
+            if (mainItems.length) {
+              restaurantSection.classList.remove('hidden');
+              if (restaurantSectionTitle) restaurantSectionTitle.textContent = '人氣餐廳・伴手禮・逛街地圖';
+              if (restaurantCountBadge) restaurantCountBadge.textContent = `${mainItems.length} 間`;
+              if (restaurantGrid) {
+                restaurantGrid.innerHTML = mainItems.map((item, idx) => createCardHtml(item, idx, false)).join('');
+              }
+            } else {
+              restaurantSection.classList.add('hidden');
+            }
+          }
+
+          if (nightMarketSection) {
+            if (nightItems.length) {
+              nightMarketSection.classList.remove('hidden');
+              if (nightMarketSectionTitle) nightMarketSectionTitle.textContent = '夜市＆路邊小吃攤專區';
+              if (nightMarketCountBadge) nightMarketCountBadge.textContent = `${nightItems.length} 攤`;
+              if (nightMarketGrid) {
+                nightMarketGrid.innerHTML = nightItems.map((item, idx) => createCardHtml(item, idx, true)).join('');
+              }
+            } else {
+              nightMarketSection.classList.add('hidden');
+            }
+          }
+        } else {
+          if (nightMarketSection) nightMarketSection.classList.add('hidden');
+          if (restaurantSection) {
+            restaurantSection.classList.remove('hidden');
+            const tabObj = TABS.find(t => t.id === state.activeTab);
+            if (restaurantSectionTitle) restaurantSectionTitle.textContent = `${tabObj ? tabObj.label : '精選店家'} 列表`;
+            if (restaurantCountBadge) restaurantCountBadge.textContent = `${list.length} 間`;
+            if (restaurantGrid) {
+              restaurantGrid.innerHTML = list.map((item, idx) => createCardHtml(item, idx, false)).join('');
+            }
+          }
+        }
+      } catch (err) {
+        console.error('渲染店家列表時發生錯誤：', err);
+      }
+    }
+
+    // 渲染排行榜區塊
+    function renderRanking() {
+      try {
+        if (!rankingListEl) return;
+        let ranked = [...RESTAURANTS];
+
+        if (state.rankingMode === 'night') {
+          ranked = ranked.filter(r => r.category === 'nightmarket' || r.category === 'streetfood');
+        } else if (state.rankingMode === 'souvenir') {
+          ranked = ranked.filter(r =>
+            r.category === 'souvenir' ||
+            r.category === 'spot' ||
+            (Array.isArray(r.tags) && r.tags.some(t => t.includes('IG') || t.includes('打卡') || t.includes('伴手禮') || t.includes('逛街')))
+          );
+        }
+
+        ranked.sort((a, b) => {
+          const ratingDiff = (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0);
+          if (ratingDiff !== 0) return ratingDiff;
+          return (b.reviewCount || 0) - (a.reviewCount || 0);
+        });
+
+        const topList = ranked.slice(0, 8);
+        const medals = ['🥇', '🥈', '🥉'];
+
+        rankingListEl.innerHTML = topList.map((item, index) => {
+          const rankBadge = index < 3
+            ? `<span class="text-xl leading-none">${medals[index]}</span>`
+            : `<span class="w-6 h-6 rounded-full bg-tano-cream border border-tano-softBorder text-tano-wood text-xs font-black flex items-center justify-center">${index + 1}</span>`;
+          const status = getOpenStatus(item);
+          return `
+            <button type="button" data-rank-id="${escapeHtml(item.id)}" class="w-full text-left p-3 rounded-2xl bg-tano-cream/80 hover:bg-tano-warm border border-tano-softBorder/80 hover:border-tano-amber transition-all flex items-center justify-between gap-2.5 cursor-pointer group">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="shrink-0">${rankBadge}</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-xs sm:text-sm text-tano-wood group-hover:text-tano-amber transition-colors truncate">${escapeHtml(item.name)}</div>
+                  <div class="flex items-center gap-1.5 text-[11px] text-tano-woodLight mt-0.5">
+                    <span class="text-amber-500 font-bold">★ ${escapeHtml(String(item.rating))}</span>
+                    <span>·</span>
+                    <span class="truncate">${escapeHtml(item.area || '')}</span>
+                  </div>
+                </div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${status.badgeClass}">${escapeHtml(status.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        rankingListEl.querySelectorAll('[data-rank-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-rank-id');
+            const target = RESTAURANTS.find(r => r.id === targetId);
+            if (target) {
+              state.searchQuery = target.name;
+              if (searchInput) searchInput.value = target.name;
+              renderRestaurants();
+              scrollToResultsOnMobile(true);
+            }
+          });
+        });
+      } catch (err) {
+        console.error('渲染排行榜時發生錯誤：', err);
+      }
+    }
+
+    // 渲染收藏清單彈窗內容
+    function renderFavoritesModal() {
+      if (!favoritesListEl) return;
+      const favItems = RESTAURANTS.filter(r => state.favorites.includes(r.id));
+      if (!favItems.length) {
+        favoritesListEl.innerHTML = `
+          <div class="text-center py-10 px-4 bg-tano-cream rounded-2xl border border-dashed border-tano-softBorder">
+            <div class="text-3xl mb-2">💛</div>
+            <p class="font-bold text-sm text-tano-wood mb-1">目前還沒有收藏任何店家喔！</p>
+            <p class="text-xs text-tano-woodLight">在喜歡的美食卡片右上角點選愛心，就能把口袋名單存起來。</p>
+          </div>
+        `;
+        return;
+      }
+
+      favoritesListEl.innerHTML = favItems.map(item => {
+        const status = getOpenStatus(item);
+        return `
+          <div class="p-3.5 rounded-2xl bg-tano-cream border border-tano-softBorder flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="font-extrabold text-sm text-tano-wood">${escapeHtml(item.name)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${status.badgeClass}">${escapeHtml(status.label)}</span>
+              </div>
+              <p class="text-xs text-tano-woodLight line-clamp-2 mb-1.5">${escapeHtml(item.signature)}</p>
+              <div class="text-[11px] text-tano-woodLight">📍 ${escapeHtml(item.address)}</div>
+            </div>
+            <button type="button" data-remove-fav="${escapeHtml(item.id)}" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold border border-rose-200 transition-colors cursor-pointer">
+              取消收藏
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      favoritesListEl.querySelectorAll('[data-remove-fav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-remove-fav');
+          toggleFavorite(id);
+          renderFavoritesModal();
+        });
+      });
+    }
+
+    // 抽籤功能（今天吃什麼）
+    function pickRandomRestaurant() {
+      const pool = getFilteredRestaurants();
+      const candidates = pool.length ? pool : RESTAURANTS;
+      if (!candidates.length || !gachaResultEl) return;
+
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      const status = getOpenStatus(picked);
+      const mapHref = picked.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(picked.name + ' ' + picked.address));
+
+      gachaResultEl.innerHTML = `
+        <div class="p-4 rounded-2xl bg-tano-cream border-2 border-tano-amber/50 text-left space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-tano-amber">✨ 命中注定的散策美味</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${status.badgeClass}">${escapeHtml(status.label)}</span>
+          </div>
+          <div class="text-lg font-black text-tano-wood">${escapeHtml(picked.name)}</div>
+          <p class="text-xs sm:text-sm text-tano-ink leading-relaxed">${escapeHtml(picked.signature)}</p>
+          <div class="text-xs text-tano-woodLight">📍 ${escapeHtml(picked.address)}</div>
+          <div class="pt-2 flex flex-wrap items-center gap-2">
+            <a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-tano-amber text-white text-xs font-bold hover:bg-tano-amberDark transition-colors">
+              開啟地圖出發 →
+            </a>
+            <button type="button" data-gacha-fav="${escapeHtml(picked.id)}" class="px-3 py-2 rounded-xl bg-white hover:bg-tano-warm text-tano-wood text-xs font-bold border border-tano-softBorder transition-colors cursor-pointer">
+              ${state.favorites.includes(picked.id) ? '💛 已收藏' : '🤍 加入收藏'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const favBtn = gachaResultEl.querySelector('[data-gacha-fav]');
+      if (favBtn) {
+        favBtn.addEventListener('click', () => {
+          toggleFavorite(picked.id);
+          favBtn.textContent = state.favorites.includes(picked.id) ? '💛 已收藏' : '🤍 加入收藏';
+        });
+      }
+    }
+
+    // 初始化事件與畫面
+    document.addEventListener('DOMContentLoaded', () => {
+      state.favorites = loadFavorites();
+      updateFavBadge();
+      renderTabs();
+      renderNightSubFilters();
+      renderRestaurants();
+      renderRanking();
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value || '';
+          if (clearSearchBtn) {
+            clearSearchBtn.classList.toggle('hidden', !state.searchQuery.trim());
+          }
+          renderRestaurants();
+          scrollToResultsOnMobile(false);
+        });
+
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            renderRestaurants();
+            scrollToResultsOnMobile(true);
+          }
+        });
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          renderRestaurants();
+        });
+      }
+
+      if (btnResetAll) {
+        btnResetAll.addEventListener('click', () => {
+          state.activeTab = 'all';
+          state.nightSubFilter = 'all';
+          state.searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+          renderTabs();
+          renderNightSubFilters();
+          renderRestaurants();
+        });
+      }
+
+      if (btnOpenFavorites && favoritesModal) {
+        btnOpenFavorites.addEventListener('click', () => {
+          renderFavoritesModal();
+          favoritesModal.classList.remove('hidden');
+          favoritesModal.classList.add('flex');
+        });
+      }
+
+      if (btnCloseFavorites && favoritesModal) {
+        btnCloseFavorites.addEventListener('click', () => {
+          favoritesModal.classList.add('hidden');
+          favoritesModal.classList.remove('flex');
+        });
+      }
+
+      if (favoritesModal) {
+        favoritesModal.addEventListener('click', (e) => {
+          if (e.target === favoritesModal) {
+            favoritesModal.classList.add('hidden');
+            favoritesModal.classList.remove('flex');
+          }
+        });
+      }
+
+      if (btnOpenGacha && gachaModal) {
+        btnOpenGacha.addEventListener('click', () => {
+          gachaModal.classList.remove('hidden');
+          gachaModal.classList.add('flex');
+          pickRandomRestaurant();
+        });
+      }
+
+      if (btnCloseGacha && gachaModal) {
+        btnCloseGacha.addEventListener('click', () => {
+          gachaModal.classList.add('hidden');
+          gachaModal.classList.remove('flex');
+        });
+      }
+
+      if (gachaModal) {
+        gachaModal.addEventListener('click', (e) => {
+          if (e.target === gachaModal) {
+            gachaModal.classList.add('hidden');
+            gachaModal.classList.remove('flex');
+          }
+        });
+      }
+
+      if (btnSpinAgain) {
+        btnSpinAgain.addEventListener('click', pickRandomRestaurant);
+      }
+
+      document.querySelectorAll('[data-rank-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-rank-tab');
+          if (!mode) return;
+          state.rankingMode = mode;
+          document.querySelectorAll('[data-rank-tab]').forEach(b => {
+            const active = b.getAttribute('data-rank-tab') === mode;
+            b.className = active
+              ? 'rank-tab-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-tano-amber text-white shadow-sm transition-all cursor-pointer'
+              : 'rank-tab-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-tano-cream text-tano-wood hover:bg-tano-warm border border-tano-softBorder transition-all cursor-pointer';
+          });
+          renderRanking();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
