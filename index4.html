@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TANO 楽旅散策｜台中火車站周邊 99 間美食地圖＆排行榜</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Fredoka"', 'sans-serif'],
+            display: ['"Fredoka"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            tano: {
+              cream: '#FFFDF7',
+              warm: '#FDF3E3',
+              wood: '#5C3D2E',
+              woodLight: '#8A6552',
+              ink: '#3A281E',
+              amber: '#F59E0B',
+              amberDark: '#B45309',
+              coral: '#F97316',
+              mint: '#10B981',
+              softBorder: '#F0DEC4',
+            },
+          },
+          boxShadow: {
+            pop: '0 6px 0 #E6D2B5',
+            popHover: '0 9px 0 #E6D2B5',
+            btn: '0 4px 0 #D97706',
+            btnCoral: '0 4px 0 #DC2626',
+            btnMint: '0 4px 0 #0D9488',
+          },
+          keyframes: {
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
+            },
+          },
+          animation: {
+            wiggle: 'wiggle 3s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+
+    /* 自訂活潑動畫與日式木拼接裝飾線 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes wiggleSmile {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .animate-wiggle {
+      animation: wiggleSmile 3s ease-in-out infinite;
+    }
+    .dot-pattern {
+      background-image: radial-gradient(#F3D9B1 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+    /* 隱藏捲軸但保留橫向滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  
+
+    /* 隱藏捲軸但保留橫向滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 手機版防止水平溢出並提升觸控點擊體驗 */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, select, input {
+      touch-action: manipulation;
+    }
+  
+</style>
+</head>
+<body class="bg-tano-cream text-tano-ink min-h-screen flex flex-col selection:bg-tano-amber/30 selection:text-tano-wood">
+
+  <!-- 頂部導覽列（日系微笑拼接風格） -->
+  <header class="sticky top-0 z-40 bg-tano-cream/95 backdrop-blur-md border-b-2 border-tano-softBorder">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- 品牌微笑標誌 -->
+      <a href="#top" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-tano-amber text-white flex items-center justify-center shadow-btn transition-transform duration-200 group-hover:-translate-y-0.5 animate-wiggle shrink-0">
+          <!-- 微笑木拼接 SVG 圖示 -->
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="9" cy="10" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="10" r="1.2" fill="currentColor"></circle>
+            <path d="M8.5 14.5c1.2 1.8 5.8 1.8 7 0"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base sm:text-xl tracking-wide text-tano-wood truncate">TANO 散策食旅</span>
+            <span class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-tano-warm text-tano-amberDark border border-tano-softBorder shrink-0">台中火車站</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-tano-woodLight hidden sm:block truncate">帶著微笑出發，收集 IG 打卡・夜市・巷弄好味道</p>
+        </div>
+      </a>
+
+      <!-- 右側快速功能按鈕 -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <a href="#rankingSection" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white text-tano-wood font-bold text-xs sm:text-sm border-2 border-tano-softBorder hover:bg-tano-warm transition-all">
+          <span>🏆</span>
+          <span>美食排行</span>
+        </a>
+
+        <button id="btnRandomPick" type="button" class="inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 rounded-2xl bg-tano-coral text-white font-bold text-xs sm:text-sm shadow-btnCoral hover:brightness-105 active:translate-y-0.5 transition-all cursor-pointer">
+          <span>🎲</span>
+          <span>今天吃什麼</span>
+        </button>
+
+        <button id="btnOpenFavorites" type="button" class="relative inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 rounded-2xl bg-tano-warm text-tano-wood font-bold text-xs sm:text-sm border-2 border-tano-softBorder hover:bg-tano-amber/20 transition-all cursor-pointer">
+          <span>💛</span>
+          <span class="hidden sm:inline">收藏清單</span>
+          <span id="favBadgeCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-tano-amber text-white text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+<section id="top" class="relative overflow-hidden bg-gradient-to-b from-tano-warm via-tano-cream to-tano-cream dot-pattern border-b-2 border-tano-softBorder">
+    <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-3xl bg-white border-2 border-tano-softBorder shadow-pop text-2xl absolute top-8 left-8 animate-float-slow select-none" aria-hidden="true">📸</div>
+    <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-3xl bg-white border-2 border-tano-softBorder shadow-pop text-2xl absolute top-14 right-10 animate-float-slow select-none" style="animation-delay:1.2s" aria-hidden="true">🍢</div>
+    <div class="hidden lg:flex items-center justify-center w-12 h-12 rounded-2xl bg-white border-2 border-tano-softBorder shadow-pop text-xl absolute bottom-8 left-20 animate-float-slow select-none" style="animation-delay:2.1s" aria-hidden="true">🏮</div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-14 text-center relative z-10">
+      <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border-2 border-tano-softBorder shadow-sm text-[11px] sm:text-sm font-bold text-tano-wood mb-3 sm:mb-4">
+        <span>✨ 🐾 旅客友善美食地圖 🍜</span>
+        <span class="text-tano-amber">•</span>
+        <span>精選 <span id="totalCountDisplay" class="text-tano-amberDark font-black">99</span> 間人氣店家＆攤位 🍰</span>
+      </div>
+
+      <h1 class="font-display font-black text-2xl sm:text-5xl text-tano-wood leading-tight tracking-tight mb-2.5 sm:mb-3">
+        🚉 台中火車站 <span class="text-tano-amber underline decoration-wavy decoration-tano-coral/60 underline-offset-4">樂趣美食</span> 散策 🍡✨
+      </h1>
+      <p class="text-xs sm:text-base md:text-lg text-tano-woodLight max-w-2xl mx-auto leading-relaxed mb-5 sm:mb-7">
+        每個分類都是獨立分頁，點一下就能專心逛「台中必吃」、「伴手禮」、「手搖杯」、「夜市＆宵夜」或「夜市人氣攤位」；在手機輸入關鍵字也會自動帶你直達搜尋結果！
+      </p>
+
+      <!-- 搜尋框列 -->
+      <div class="max-w-2xl mx-auto">
+        <div class="relative flex items-center bg-white rounded-3xl border-2 border-tano-softBorder shadow-pop p-1.5 sm:p-2 focus-within:border-tano-amber transition-colors">
+          <span class="pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 text-base sm:text-xl select-none" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            enterkeyhint="search"
+            placeholder="搜尋店名、IG熱門、在地小吃、夜市、鹹水雞、米糕..."
+            class="w-full bg-transparent text-sm sm:text-base text-tano-ink placeholder-tano-woodLight/70 focus:outline-none py-2 px-1"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-2xl bg-tano-warm text-tano-wood text-xs sm:text-sm font-bold hover:bg-tano-softBorder transition-colors cursor-pointer mr-1 shrink-0"
+          >
+            清除
+          </button>
+        </div>
+        <!-- 手機版搜尋即時提示與快速跳轉結果列 -->
+        <div id="mobileSearchBanner" class="hidden md:hidden mt-2.5 bg-tano-warm/95 border border-tano-softBorder rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+          <span id="mobileSearchSummary" class="font-bold text-tano-wood truncate">正在搜尋...</span>
+          <a href="#searchResultAnchor" class="font-black text-tano-amberDark whitespace-nowrap underline">
+            查看結果 ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 網路口碑美食排行榜專區（可切換分頁） -->
+  <section id="rankingSection" class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+    <div class="bg-gradient-to-r from-tano-warm via-white to-tano-warm rounded-[1.75rem] sm:rounded-[2rem] border-2 border-tano-softBorder shadow-pop p-4 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4 sm:mb-5">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black px-3 py-1 rounded-full bg-tano-amber/15 text-tano-amberDark mb-1.5">
+            <span>🏆</span>
+            <span>參考網路評分與評論熱度整理・可切換榜單分頁</span>
+          </div>
+          <h2 class="font-display font-black text-lg sm:text-2xl text-tano-wood">
+            台中火車站周邊人氣美食排行榜
+          </h2>
+          <p id="rankingSubtitle" class="text-xs sm:text-sm text-tano-woodLight mt-0.5">
+            綜合評分表現與大量旅客/在地食客評論熱度排序，第一次來台中不知道從哪吃可以先看這榜！
+          </p>
+        </div>
+
+        <!-- 排行榜分頁切換列（Tablist） -->
+        <div role="tablist" aria-label="美食排行榜分頁" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar bg-tano-cream p-1.5 rounded-2xl border border-tano-softBorder w-full md:w-auto">
+          <button id="rankTabPopular" type="button" role="tab" aria-selected="true" class="px-3 py-2 rounded-xl text-xs font-bold bg-tano-amber text-white shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0">
+            🔥 綜合口碑榜
+          </button>
+          <button id="rankTabStreet" type="button" role="tab" aria-selected="false" class="px-3 py-2 rounded-xl text-xs font-bold text-tano-wood hover:bg-tano-warm cursor-pointer transition-all whitespace-nowrap shrink-0">
+            🏮 夜市人氣榜
+          </button>
+          <button id="rankTabSouvenir" type="button" role="tab" aria-selected="false" class="px-3 py-2 rounded-xl text-xs font-bold text-tano-wood hover:bg-tano-warm cursor-pointer transition-all whitespace-nowrap shrink-0">
+            🎁 伴手禮＆打卡榜
+          </button>
+        </div>
+      </div>
+
+      <div id="rankingGrid" role="tabpanel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5">
+        <!-- 由 JS 動態渲染排行榜卡片 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 搜尋結果定位錨點與分類分頁切換工具列 -->
+  <div id="searchResultAnchor" class="scroll-mt-20"></div>
+  <section id="allRestaurantsSection" class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-2">
+    <div class="bg-white rounded-[1.75rem] sm:rounded-[2rem] border-2 border-tano-softBorder shadow-pop p-3.5 sm:p-5">
+      <div class="flex flex-col xs:flex-row sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-tano-wood">
+          <span>🗂️</span>
+          <span>美食分類分頁（手機可左右滑動或點選）</span>
+        </div>
+        <span id="activeTabIndicator" class="self-start sm:self-auto text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full bg-tano-warm text-tano-amberDark border border-tano-softBorder">
+          目前分頁：全部美食
+        </span>
+      </div>
+
+      <!-- 分類分頁列（手機支援橫向滑動，桌機可換行） -->
+      <div id="categoryTabs" role="tablist" aria-label="美食分類分頁" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 sm:flex-wrap">
+        <!-- 由 JS 動態產生各分類分頁 -->
+      </div>
+    </div>
+
+    <!-- 狀態統計與排序選單 -->
+    <div class="mt-3.5 sm:mt-4 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="resultCounter" class="text-xs sm:text-sm font-bold text-tano-woodLight bg-tano-warm px-3 sm:px-3.5 py-1.5 rounded-2xl border border-tano-softBorder">
+          顯示 99 間地點
+        </span>
+        <span id="tabHelperDesc" class="text-xs text-tano-woodLight">
+          瀏覽所有精選餐廳、必吃小吃、伴手禮與夜市攤位
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
+        <div id="sortBox" class="flex items-center gap-1 bg-white border-2 border-tano-softBorder rounded-2xl px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-tano-wood flex-1 sm:flex-initial justify-between sm:justify-start">
+          <label for="sortSelect" class="text-tano-woodLight shrink-0">排序：</label>
+          <select id="sortSelect" class="bg-transparent font-bold text-tano-wood focus:outline-none cursor-pointer w-full sm:w-auto">
+            <option value="default">精選推薦</option>
+            <option value="rating">評分最高</option>
+            <option value="reviews">熱門評論數</option>
+            <option value="openNow">目前營業中優先</option>
+          </select>
+        </div>
+
+        <button id="btnResetAll" type="button" class="px-3 py-2 rounded-2xl bg-tano-warm border border-tano-softBorder text-xs font-bold text-tano-amberDark hover:bg-tano-softBorder cursor-pointer shrink-0">
+          重設分頁與搜尋
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁內容主區：餐廳分頁區 / 夜市美食分頁區 -->
+  <main id="tabPanelContainer" role="tabpanel" class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 space-y-6 sm:space-y-8">
+    <!-- 區塊 A：餐廳＆必吃＆伴手禮＆必逛分頁區 -->
+    <div id="dineInZone" class="bg-white/80 rounded-[1.75rem] sm:rounded-[2.2rem] border-2 border-tano-softBorder p-4 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-5 pb-3 border-b-2 border-tano-softBorder">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-tano-amber/15 text-xl sm:text-2xl flex items-center justify-center shrink-0">🍽️</span>
+          <div>
+            <h2 id="dineInZoneTitle" class="font-display font-black text-lg sm:text-2xl text-tano-wood">
+              餐廳・必吃・伴手禮＆必逛區
+            </h2>
+            <p class="text-xs text-tano-woodLight">適合坐下來用餐、挑伴手禮或散步逛街的站前＆中區精選店家</p>
+          </div>
+        </div>
+        <span id="dineInCountBadge" class="self-start sm:self-auto text-xs font-black px-3 py-1 rounded-full bg-tano-warm text-tano-wood border border-tano-softBorder">
+          0 間
+        </span>
+      </div>
+      <div id="restaurantGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+        <!-- 由 JS 動態渲染餐廳卡片 -->
+      </div>
+    </div>
+
+    <!-- 區塊 B：夜市＆特色小吃分頁區 -->
+    <div id="nightMarketZone" class="bg-gradient-to-b from-amber-50/70 to-tano-cream rounded-[1.75rem] sm:rounded-[2.2rem] border-2 border-tano-softBorder p-4 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-5 pb-3 border-b-2 border-dashed border-tano-softBorder">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-tano-coral/15 text-xl sm:text-2xl flex items-center justify-center shrink-0">🏮</span>
+          <div>
+            <h2 id="nightMarketZoneTitle" class="font-display font-black text-lg sm:text-2xl text-tano-wood">
+              夜市＆特色小吃區
+            </h2>
+            <p class="text-xs text-tano-woodLight">中華路、忠孝路、旱溪與一中街夜市人氣美食，快速找到想吃的特色滋味！</p>
+          </div>
+        </div>
+        <span id="nightMarketCountBadge" class="self-start sm:self-auto text-xs font-black px-3 py-1 rounded-full bg-tano-coral/15 text-tano-coral border border-tano-coral/30">
+          0 攤
+        </span>
+      </div>
+
+      <!-- 各夜市分類選擇器 -->
+      <div id="nightMarketSubTabs" role="tablist" aria-label="各夜市攤位分類" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-2 mb-4 sm:mb-5">
+        <button type="button" role="tab" aria-selected="true" data-nm-filter="all" class="nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-tano-coral text-white shadow-sm cursor-pointer whitespace-nowrap shrink-0 transition-all">
+          ✨ 全部夜市＆攤位
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-nm-filter="zhonghua" class="nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-tano-wood border border-tano-softBorder hover:bg-tano-warm cursor-pointer whitespace-nowrap shrink-0 transition-all">
+          🏮 中華路夜市
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-nm-filter="zhongxiao" class="nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-tano-wood border border-tano-softBorder hover:bg-tano-warm cursor-pointer whitespace-nowrap shrink-0 transition-all">
+          🌙 忠孝路夜市
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-nm-filter="hanxi" class="nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-tano-wood border border-tano-softBorder hover:bg-tano-warm cursor-pointer whitespace-nowrap shrink-0 transition-all">
+          🎡 旱溪觀光夜市
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-nm-filter="yizhong" class="nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-tano-wood border border-tano-softBorder hover:bg-tano-warm cursor-pointer whitespace-nowrap shrink-0 transition-all">
+          🎒 一中街夜市
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-nm-filter="other_street" class="nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-tano-wood border border-tano-softBorder hover:bg-tano-warm cursor-pointer whitespace-nowrap shrink-0 transition-all">
+          🍢 其他在地小吃
+        </button>
+      </div>
+
+      <div id="nightMarketGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+        <!-- 由 JS 動態渲染夜市＆特色小吃卡片 -->
+      </div>
+    </div>
+
+    <!-- 查無結果空狀態 -->
+    <div id="emptyState" class="hidden text-center py-12 sm:py-16 px-4 bg-white rounded-[2rem] border-2 border-tano-softBorder shadow-pop my-6">
+      <div class="text-5xl mb-3">🍽️💨</div>
+      <h3 class="font-display font-bold text-lg sm:text-xl text-tano-wood mb-2">這個分頁下找不到符合條件的內容呢！</h3>
+      <p class="text-xs sm:text-sm text-tano-woodLight mb-5">試試看換個關鍵字，或是切換到「全部美食」分頁逛逛吧！</p>
+      <button id="emptyResetBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-tano-amber text-white font-bold text-sm shadow-btn hover:brightness-105 cursor-pointer">
+        回到全部美食分頁
+      </button>
+    </div>
+  </main>
+
+  <!-- 頁尾區 -->
+  <footer class="bg-tano-warm border-t-2 border-tano-softBorder mt-8 sm:mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs sm:text-sm text-tano-woodLight">
+      <p class="font-bold text-tano-wood">TANO 楽旅散策・台中火車站美食導覽</p>
+      <p class="mt-1">營業時間、公休日與菜單依各店家實際公告為準，祝您旅途愉快、吃得開心！</p>
+    </div>
+  </footer>
+
+  <!-- 隨機抽籤「今天吃什麼」彈窗 -->
+  <div id="randomModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-tano-cream border-2 border-tano-softBorder rounded-[2rem] max-w-md w-full p-5 sm:p-6 shadow-pop relative">
+      <button id="closeRandomModal" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-tano-warm text-tano-wood font-black flex items-center justify-center hover:bg-tano-softBorder cursor-pointer">✕</button>
+      <div class="text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tano-coral/15 text-tano-coral text-xs font-bold mb-2">
+          <span>🎲 命運美食轉盤 ✨</span>
+        </div>
+        <h3 class="font-display font-black text-2xl text-tano-wood mb-1">今天就決定吃這家！🍽️</h3>
+        <p class="text-xs text-tano-woodLight mb-4">讓 Tabi 🐾 幫你挑一間好味道，開啟今天的美食探險！🍜🎉</p>
+        <div id="randomPickCard" class="bg-white border-2 border-tano-softBorder rounded-2xl p-4 text-left mb-4">
+          <!-- 由 JS 填入 -->
+        </div>
+        <div class="flex items-center justify-center gap-2.5">
+          <button id="btnSpinAgain" type="button" class="inline-flex items-center justify-center gap-1 w-36 h-11 px-3 rounded-2xl bg-tano-coral text-white font-bold text-sm shadow-btnCoral hover:brightness-105 active:translate-y-0.5 transition-all cursor-pointer">
+            🔄 再抽一次
+          </button>
+          <a id="randomMapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 w-36 h-11 px-3 rounded-2xl bg-tano-mint text-white font-bold text-sm shadow-btnMint hover:brightness-105 transition-all">
+            <span>🗺️</span>
+            <span>查看地圖</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 收藏清單彈窗 -->
+  <div id="favoritesModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-tano-cream border-2 border-tano-softBorder rounded-[2rem] max-w-lg w-full max-h-[82vh] flex flex-col p-5 sm:p-6 shadow-pop relative">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-tano-softBorder mb-3">
+        <h3 class="font-display font-black text-lg sm:text-xl text-tano-wood">💛 我的收藏清單</h3>
+        <button id="closeFavoritesModal" type="button" class="w-9 h-9 rounded-full bg-tano-warm text-tano-wood font-black flex items-center justify-center hover:bg-tano-softBorder cursor-pointer">✕</button>
+      </div>
+      <div id="favoritesListBody" class="overflow-y-auto space-y-2.5 pr-1 flex-1">
+        <!-- 由 JS 填入 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 台中火車站周邊美食、伴手禮、景點與夜市資料庫（99 間）
+    // =========================================================================
+    const RESTAURANTS = [
+      {
+        id: 'iron-deer-street',
+        name: '鐵鹿大街（台中車站商場）',
+        category: 'musteat',
+        tags: ['台中必吃', '台中必逛', '車站共構'],
+        emoji: '🚂',
+        rating: 4.6,
+        reviewCount: 2300,
+        address: '台中市中區臺灣大道一段1號',
+        hoursText: '週一至五 11:00–21:00、週末 10:30–21:30',
+        schedule: {
+          1: [[660, 1260]],
+          2: [[660, 1260]],
+          3: [[660, 1260]],
+          4: [[660, 1260]],
+          5: [[660, 1260]],
+          6: [[630, 1290]],
+          0: [[630, 1290]],
+        },
+        signature: '出站即逛多元美食櫃位與伴手禮，雨天或趕車首選',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%90%B5%E9%B9%BF%E5%A4%A7%E8%A1%97%20%E5%8F%B0%E4%B8%AD%E8%BB%8A%E7%AB%99',
+        articleTitle: '台中火車站美食攻略｜鐵鹿大街與站前必吃清單',
+        articleUrl: 'https://www.tcrp.com.tw/',
+      },
+      {
+        id: 'miy原-eye-clinic',
+        name: '宮原眼科',
+        category: 'souvenir',
+        tags: ['伴手禮', '台中必逛', 'IG打卡'],
+        emoji: '🍨',
+        rating: 4.4,
+        reviewCount: 28500,
+        address: '台中市中區中山路20號',
+        hoursText: '每日 10:00–21:00',
+        schedule: { 0: [[600, 1260]], 1: [[600, 1260]], 2: [[600, 1260]], 3: [[600, 1260]], 4: [[600, 1260]], 5: [[600, 1260]], 6: [[600, 1260]] },
+        signature: '華麗復古建築、多口味冰淇淋與精緻禮盒伴手禮',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E5%8E%9F%E7%9C%BC%E7%A7%91',
+        articleTitle: '宮原眼科冰淇淋與伴手禮挑選指南',
+        articleUrl: 'https://www.dawncake.com.tw/',
+      },
+      {
+        id: 'fourth-credit-union',
+        name: '第四信用合作社',
+        category: 'souvenir',
+        tags: ['伴手禮', '台中必逛', 'IG打卡'],
+        emoji: '🏦',
+        rating: 4.4,
+        reviewCount: 11200,
+        address: '台中市中區中山路72號',
+        hoursText: '每日 10:00–21:00',
+        schedule: { 0: [[600, 1260]], 1: [[600, 1260]], 2: [[600, 1260]], 3: [[600, 1260]], 4: [[600, 1260]], 5: [[600, 1260]], 6: [[600, 1260]] },
+        signature: '金庫與老銀行空間吃冰、滷味與手作甜點',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%AC%AC%E5%9B%9B%E4%BF%A1%E7%94%A8%E5%90%88%E4%BD%9C%E7%A4%BE%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '在老銀行金庫吃冰！第四信用合作社散策亮點',
+        articleUrl: 'https://www.dawncake.com.tw/',
+      },
+      {
+        id: 'chen-yun-pao-chuan',
+        name: '陳允寶泉 自由總店',
+        category: 'souvenir',
+        tags: ['伴手禮', '台中必吃', '糕餅老店'],
+        emoji: '🥮',
+        rating: 4.7,
+        reviewCount: 2400,
+        address: '台中市中區自由路二段36號',
+        hoursText: '每日 09:00–21:30',
+        schedule: { 0: [[540, 1290]], 1: [[540, 1290]], 2: [[540, 1290]], 3: [[540, 1290]], 4: [[540, 1290]], 5: [[540, 1290]], 6: [[540, 1290]] },
+        signature: '百年傳承太陽餅與蛋黃酥，觀光客送禮經典',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%99%B3%E5%85%81%E5%AF%B6%E6%B3%89%20%E8%87%AA%E7%94%B1%E7%B8%BD%E5%BA%97',
+        articleTitle: '台中百年糕餅伴手禮推薦｜陳允寶泉自由總店',
+        articleUrl: 'https://www.chenyun.com.tw/',
+      },
+      {
+        id: 'sun-cake-old-shop',
+        name: '太陽堂老店 自由路總店',
+        category: 'souvenir',
+        tags: ['伴手禮', '台中必吃', '自由路糕餅'],
+        emoji: '☀️',
+        rating: 4.5,
+        reviewCount: 3100,
+        address: '台中市中區自由路二段25號',
+        hoursText: '每日 08:30–21:30',
+        schedule: { 0: [[510, 1290]], 1: [[510, 1290]], 2: [[510, 1290]], 3: [[510, 1290]], 4: [[510, 1290]], 5: [[510, 1290]], 6: [[510, 1290]] },
+        signature: '麥芽內餡酥香不黏牙，自由路太陽餅老字號',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%AA%E9%99%BD%E5%A0%82%E8%80%81%E5%BA%97%20%E8%87%AA%E7%94%B1%E8%B7%AF%E7%B8%BD%E5%BA%97',
+        articleTitle: '自由路太陽餅怎麼挑？老店風味與伴手禮分享',
+        articleUrl: 'https://www.sunbooth.com.tw/',
+      },
+      {
+        id: 'hua-xi-jia-station',
+        name: '花囍家日式料理製研所（站前店）',
+        category: 'musteat',
+        tags: ['台中必吃', '日式料理', '丼飯'],
+        emoji: '🍣',
+        rating: 4.5,
+        reviewCount: 2700,
+        address: '台中市東區大勇街30號',
+        hoursText: '每日 11:30–21:00',
+        schedule: { 0: [[690, 1260]], 1: [[690, 1260]], 2: [[690, 1260]], 3: [[690, 1260]], 4: [[690, 1260]], 5: [[690, 1260]], 6: [[690, 1260]] },
+        signature: '炙燒鮭魚與豐盛日式丼飯，站前高人氣聚餐店',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%8A%B1%E5%9B%8D%E5%AE%B6%E6%97%A5%E5%BC%8F%E6%96%99%E7%90%86%E8%A3%BD%E7%A0%94%E6%89%80%20%E7%AB%99%E5%89%8D%E5%BA%97',
+        articleTitle: '台中火車站日式丼飯推薦｜花囍家站前店食記',
+        articleUrl: 'https://www.facebook.com/myflowerhome/',
+      },
+      {
+        id: 'yiteng-ramen-station',
+        name: '一騰食堂 拉麵專門店（鐵鹿大街）',
+        category: 'musteat',
+        tags: ['台中必吃', '日式拉麵', '車站美食'],
+        emoji: '🍜',
+        rating: 4.4,
+        reviewCount: 736,
+        address: '台中市中區臺灣大道一段1號 A20櫃位',
+        hoursText: '週一至五 11:00–21:00、週末 10:30–21:30',
+        schedule: { 1: [[660, 1260]], 2: [[660, 1260]], 3: [[660, 1260]], 4: [[660, 1260]], 5: [[660, 1260]], 6: [[630, 1290]], 0: [[630, 1290]] },
+        signature: '濃郁湯頭與叉燒拉麵，車站內快速暖胃首選',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E9%A8%B0%E9%A3%9F%E5%A0%82%20%E5%8F%B0%E4%B8%AD%E8%BB%8A%E7%AB%99',
+        articleTitle: '鐵鹿大街拉麵推薦｜一騰食堂湯頭與配料分享',
+        articleUrl: 'https://www.tcrp.com.tw/',
+      },
+      {
+        id: 'satay-baby-station',
+        name: '沙嗲寶貝南洋料理（鐵鹿大街）',
+        category: 'musteat',
+        tags: ['台中必吃', '南洋料理', 'IG打卡'],
+        emoji: '🍢',
+        rating: 4.9,
+        reviewCount: 955,
+        address: '台中市中區臺灣大道一段1號 1樓A9',
+        hoursText: '週一二四五 11:00–21:00、週三 11:00–14:00 / 17:00–21:00、週末 10:30–21:30',
+        schedule: {
+          1: [[660, 1260]],
+          2: [[660, 1260]],
+          3: [[660, 840], [1020, 1260]],
+          4: [[660, 1260]],
+          5: [[660, 1260]],
+          6: [[630, 1290]],
+          0: [[630, 1290]],
+        },
+        signature: '香濃沙嗲串與南洋風味餐點，超高好評人氣櫃位',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B2%99%E5%96%B6%E5%AF%B6%E8%B2%9D%E5%8D%97%E6%B4%8B%E6%96%99%E7%90%86%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '鐵鹿大街高分南洋料理｜沙嗲寶貝必點推薦',
+        articleUrl: 'https://sataybythebay.my.canva.site/',
+      },
+      {
+        id: 'han-stone-station',
+        name: '韓石食堂（台中車站鐵鹿大街）',
+        category: 'musteat',
+        tags: ['台中必吃', '韓式料理', '石鍋拌飯'],
+        emoji: '🍲',
+        rating: 4.6,
+        reviewCount: 1100,
+        address: '台中市中區臺灣大道一段1號 1樓',
+        hoursText: '每日 11:00–21:30',
+        schedule: { 0: [[660, 1290]], 1: [[660, 1290]], 2: [[660, 1290]], 3: [[660, 1290]], 4: [[660, 1290]], 5: [[660, 1290]], 6: [[660, 1290]] },
+        signature: '熱騰騰韓式石鍋與豆腐鍋，適合單人或朋友共享',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%9F%93%E7%9F%B3%E9%A3%9F%E5%A0%82%20%E5%8F%B0%E4%B8%AD%E8%BB%8A%E7%AB%99',
+        articleTitle: '台中車站韓式料理｜韓石食堂鍋物與拌飯介紹',
+        articleUrl: 'https://www.tcrp.com.tw/',
+      },
+      {
+        id: 'second-market-taichung',
+        name: '第二市場（中區百年美食市集）',
+        category: 'musteat',
+        tags: ['台中必吃', '台中必逛', '傳統市場'],
+        emoji: '🏮',
+        rating: 4.3,
+        reviewCount: 16400,
+        address: '台中市中區三民路二段87號',
+        hoursText: '每日 07:00–20:00',
+        schedule: { 0: [[420, 1200]], 1: [[420, 1200]], 2: [[420, 1200]], 3: [[420, 1200]], 4: [[420, 1200]], 5: [[420, 1200]], 6: [[420, 1200]] },
+        signature: '蘿蔔糕、米腸、紅茶與古早味小吃雲集的百年市場',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4',
+        articleTitle: '台中第二市場必吃攻略｜在地老味道一次搜羅',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'a-dou-bo-taro',
+        name: '阿斗伯冷凍芋',
+        category: 'musteat',
+        tags: ['台中必吃', '甜品冰品', '路邊小吃'],
+        emoji: '🍧',
+        rating: 4.5,
+        reviewCount: 4700,
+        address: '台中市中區成功路356號',
+        hoursText: '每日 14:30–24:00',
+        schedule: { 0: [[870, 1440]], 1: [[870, 1440]], 2: [[870, 1440]], 3: [[870, 1440]], 4: [[870, 1440]], 5: [[870, 1440]], 6: [[870, 1440]] },
+        signature: '綿密鬆軟冷凍芋與烤吐司，午後到宵夜都受歡迎',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E6%96%97%E4%BC%AF%E5%86%B7%E5%87%8D%E8%8A%8B',
+        articleTitle: '中區宵夜甜品｜阿斗伯冷凍芋綿密口感推薦',
+        articleUrl: 'https://www.facebook.com/share/1CiUz51S92/',
+      },
+      {
+        id: 'audit-village',
+        name: '審計新村（文創聚落＆市集）',
+        category: 'souvenir',
+        tags: ['台中必逛', 'IG打卡', '文創市集'],
+        emoji: '🌿',
+        rating: 4.4,
+        reviewCount: 22100,
+        address: '台中市西區民生路368巷',
+        hoursText: '每日 10:00–21:00',
+        schedule: { 0: [[600, 1260]], 1: [[600, 1260]], 2: [[600, 1260]], 3: [[600, 1260]], 4: [[600, 1260]], 5: [[600, 1260]], 6: [[600, 1260]] },
+        signature: '老宿舍改造文創小店、手作伴手禮與特色甜品聚集',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%AF%A9%E8%A8%88%E6%96%B0%E6%9D%91',
+        articleTitle: '審計新村散步指南｜文創小舖與人氣美食逛逛',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'green-ray-village',
+        name: '綠光計畫 范特喜文創聚落',
+        category: 'souvenir',
+        tags: ['台中必逛', 'IG打卡', '質感小店'],
+        emoji: '🍃',
+        rating: 4.5,
+        reviewCount: 6800,
+        address: '台中市西區中興一巷2號',
+        hoursText: '每日 11:00–21:00',
+        schedule: { 0: [[660, 1260]], 1: [[660, 1260]], 2: [[660, 1260]], 3: [[660, 1260]], 4: [[660, 1260]], 5: [[660, 1260]], 6: [[660, 1260]] },
+        signature: '綠意老宅與獨立選物、咖啡甜點店，適合慢步拍照',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%B6%A0%E5%85%89%E8%A8%88%E7%95%AB%20%E8%8C%83%E7%89%B9%E5%96%9C',
+        articleTitle: '綠光計畫散策｜走進植栽老屋裡的文創小店',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'calligraphy-greenway',
+        name: '草悟道綠園道',
+        category: 'souvenir',
+        tags: ['台中必逛', '散步景點', 'IG打卡'],
+        emoji: '🌳',
+        rating: 4.6,
+        reviewCount: 19500,
+        address: '台中市西區館前路至公益路段',
+        hoursText: '全天候開放',
+        schedule: { 0: [[0, 1440]], 1: [[0, 1440]], 2: [[0, 1440]], 3: [[0, 1440]], 4: [[0, 1440]], 5: [[0, 1440]], 6: [[0, 1440]] },
+        signature: '串聯美術館與商圈的林蔭步道，餐後散步好去處',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E6%82%9F%E9%81%93%E7%B6%A0%E5%9C%92%E9%81%93',
+        articleTitle: '草悟道散步路線｜串聯綠意、市集與周邊美食',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'meicun-douhua',
+        name: '美村豆花',
+        category: 'musteat',
+        tags: ['台中必吃', '甜品豆花', '消暑'],
+        emoji: '🍮',
+        rating: 4.1,
+        reviewCount: 1400,
+        address: '台中市西區明義街1號',
+        hoursText: '每日 12:00–22:30',
+        schedule: { 0: [[720, 1350]], 1: [[720, 1350]], 2: [[720, 1350]], 3: [[720, 1350]], 4: [[720, 1350]], 5: [[720, 1350]], 6: [[720, 1350]] },
+        signature: '豆香滑順豆花與豐富配料，下午茶或飯後甜點',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E6%9D%91%E8%B1%86%E8%8A%B1',
+        articleTitle: '台中傳統豆花推薦｜美村豆花配料與口感分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'toutou-cafe',
+        name: '偷偷',
+        category: 'souvenir',
+        tags: ['IG打卡', '法式甜點', '咖啡下午茶'],
+        emoji: '🍰',
+        rating: 4.2,
+        reviewCount: 983,
+        address: '台中市西區精誠二街5號1樓',
+        hoursText: '週一至四 12:30–22:00、週五至日 12:30–24:00',
+        schedule: { 1: [[750, 1320]], 2: [[750, 1320]], 3: [[750, 1320]], 4: [[750, 1320]], 5: [[750, 1440]], 6: [[750, 1440]], 0: [[750, 1440]] },
+        signature: '法式甜點與輕食飲品，氣氛悠閒適合約會或聊天',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%81%B7%E5%81%B7%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '精誠商圈甜點小店｜偷偷法式甜點與下午茶',
+        articleUrl: 'https://toutoucuisine.1shop.tw/',
+      },
+      {
+        id: 'yiben-ramen',
+        name: '魚本商行',
+        category: 'musteat',
+        tags: ['台中必吃', '日式拉麵', '吧檯座位'],
+        emoji: '🐟',
+        rating: 4.5,
+        reviewCount: 1600,
+        address: '台中市西區博館路165號',
+        hoursText: '週一三至日 11:30–14:30 / 16:30–21:00（週二公休）',
+        schedule: { 1: [[690, 870], [990, 1260]], 2: [], 3: [[690, 870], [990, 1260]], 4: [[690, 870], [990, 1260]], 5: [[690, 870], [990, 1260]], 6: [[690, 870], [990, 1260]], 0: [[690, 870], [990, 1260]] },
+        signature: '魚介風味日式湯麵，小巧吧檯座充滿職人感',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E6%9C%AC%E5%95%86%E8%A1%8C%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '魚介系拉麵控必訪｜魚本商行風味食記',
+        articleUrl: 'http://fb.me/fishramen',
+      },
+      {
+        id: 'nap-pasta',
+        name: '打盹',
+        category: 'musteat',
+        tags: ['台中必吃', '義大利麵', '約會聚餐'],
+        emoji: '🍝',
+        rating: 4.5,
+        reviewCount: 1800,
+        address: '台中市西區明義街9號',
+        hoursText: '每日 11:30–15:00 / 17:00–21:00',
+        schedule: { 0: [[690, 900], [1020, 1260]], 1: [[690, 900], [1020, 1260]], 2: [[690, 900], [1020, 1260]], 3: [[690, 900], [1020, 1260]], 4: [[690, 900], [1020, 1260]], 5: [[690, 900], [1020, 1260]], 6: [[690, 900], [1020, 1260]] },
+        signature: '特色義大利麵與用心醬汁，人氣餐館建議先預約',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%89%93%E7%9B%8C%20%E6%98%8E%E7%BE%A9%E8%A1%97%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '西區特色義大利麵｜打盹餐點與訂位資訊',
+        articleUrl: 'https://reservation.maifood.com.tw/NapnKnife/NK_Pasta/reserve',
+      },
+      {
+        id: 'lusine-cafe',
+        name: "L'USiNE Café",
+        category: 'musteat',
+        tags: ['早午餐', '咖啡', 'IG打卡'],
+        emoji: '🥐',
+        rating: 4.5,
+        reviewCount: 1200,
+        address: '台中市西區忠誠街69號',
+        hoursText: '每日 07:30–17:00',
+        schedule: { 0: [[450, 1020]], 1: [[450, 1020]], 2: [[450, 1020]], 3: [[450, 1020]], 4: [[450, 1020]], 5: [[450, 1020]], 6: [[450, 1020]] },
+        signature: '早起就能享用的早午餐與精品咖啡，開啟活力一天',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=L%27USiNE%20Caf%C3%A9%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '台中早起早午餐｜L\'USiNE Café 餐點推薦',
+        articleUrl: 'https://www.facebook.com/Lusine-Caf%C3%A9-110876171544665',
+      },
+      {
+        id: 'shierduan-hotpot',
+        name: '十二段鍋物堂（健行店）',
+        category: 'musteat',
+        tags: ['台中必吃', '火鍋', '宵夜'],
+        emoji: '🍲',
+        rating: 4.8,
+        reviewCount: 4200,
+        address: '台中市西區健行路1037號1F',
+        hoursText: '每日 11:00–04:00',
+        schedule: { 0: [[0, 240], [660, 1440]], 1: [[0, 240], [660, 1440]], 2: [[0, 240], [660, 1440]], 3: [[0, 240], [660, 1440]], 4: [[0, 240], [660, 1440]], 5: [[0, 240], [660, 1440]], 6: [[0, 240], [660, 1440]] },
+        signature: '多款特色湯底與豐富肉盤菜盤，營業至凌晨超方便',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E4%BA%8C%E6%AE%B5%E9%8D%8B%E7%89%A9%E5%A0%82%20%E5%81%A5%E8%A1%8C%E5%BA%97',
+        articleTitle: '台中宵夜火鍋推薦｜十二段鍋物堂湯底特色',
+        articleUrl: 'https://www.12sukiyak.com/',
+      },
+      {
+        id: 'yinju-izakaya',
+        name: '隱居いざかや（台中店）',
+        category: 'musteat',
+        tags: ['台中必吃', '居酒屋', '串燒宵夜'],
+        emoji: '🏮',
+        rating: 4.8,
+        reviewCount: 2400,
+        address: '台中市西區中美街464號',
+        hoursText: '週一至四、日 17:30–00:30、週五六 17:30–01:30',
+        schedule: { 1: [[1050, 1440]], 2: [[1050, 1440]], 3: [[1050, 1440]], 4: [[1050, 1440]], 5: [[1050, 1440]], 6: [[1050, 1440]], 0: [[1050, 1440]] },
+        signature: '濃厚日式居酒屋氛圍與烤物料理，下班小酌好去處',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%9A%B1%E5%B1%85%E3%81%84%E3%81%96%E3%81%8B%E3%82%84%20%E5%8F%B0%E4%B8%AD%E5%BA%97',
+        articleTitle: '台中日式居酒屋｜隱居いざかや串燒與氛圍介紹',
+        articleUrl: 'https://www.facebook.com/profile.php?id=100086615124549',
+      },
+      {
+        id: 'zhongxiao-night-market',
+        name: '忠孝路夜市',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '台中必吃', '在地夜市'],
+        emoji: '🌙',
+        rating: 4.3,
+        reviewCount: 20900,
+        address: '台中市南區忠孝路136號一帶',
+        hoursText: '每日 15:00–23:00',
+        schedule: { 0: [[900, 1380]], 1: [[900, 1380]], 2: [[900, 1380]], 3: [[900, 1380]], 4: [[900, 1380]], 5: [[900, 1380]], 6: [[900, 1380]] },
+        signature: '臭豆腐、木瓜牛奶、米糕與熱炒攤位密集的在地夜市',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BF%A0%E5%AD%9D%E8%B7%AF%E5%A4%9C%E5%B8%82%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '忠孝路夜市美食地圖｜在地人常吃的經典攤位',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'wei-quan-rice-cake',
+        name: '味泉米糕（忠孝夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '台中必吃', '古早味'],
+        emoji: '🍚',
+        rating: 4.2,
+        reviewCount: 2100,
+        address: '台中市南區忠孝路151號',
+        hoursText: '週一三至日 16:00–23:00（週二公休）',
+        schedule: { 1: [[960, 1380]], 2: [], 3: [[960, 1380]], 4: [[960, 1380]], 5: [[960, 1380]], 6: [[960, 1380]], 0: [[960, 1380]] },
+        signature: '粒粒分明筒仔米糕搭肉燥與湯品，忠孝路老攤',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E6%B3%89%E7%B1%B3%E7%B3%95%20%E5%BF%A0%E5%AD%9D%E8%B7%AF',
+        articleTitle: '忠孝路夜市老店｜味泉米糕傳統風味分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'muhe-tang-zhongxiao',
+        name: '牧禾堂 台中忠孝總店',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', 'IG打卡', '湯品鍋物'],
+        emoji: '🥣',
+        rating: 4.7,
+        reviewCount: 2000,
+        address: '台中市南區忠孝路196號',
+        hoursText: '週一至五 16:30–23:00、週末 11:00–14:00 / 17:00–23:00',
+        schedule: { 1: [[990, 1380]], 2: [[990, 1380]], 3: [[990, 1380]], 4: [[990, 1380]], 5: [[990, 1380]], 6: [[660, 840], [1020, 1380]], 0: [[660, 840], [1020, 1380]] },
+        signature: '溫潤滋補湯品與特色主食，忠孝夜市高分人氣店',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%89%A7%E7%A6%BE%E5%A0%82%20%E5%BF%A0%E5%AD%9D%E7%B8%BD%E5%BA%97',
+        articleTitle: '忠孝夜市暖心湯品｜牧禾堂忠孝總店介紹',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'yeye-omurice',
+        name: '夜夜見來蛋包飯',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '蛋包飯', 'IG打卡'],
+        emoji: '🍳',
+        rating: 3.7,
+        reviewCount: 1400,
+        address: '台中市南區忠孝路200之1號',
+        hoursText: '每日 16:30–22:30',
+        schedule: { 0: [[990, 1350]], 1: [[990, 1350]], 2: [[990, 1350]], 3: [[990, 1350]], 4: [[990, 1350]], 5: [[990, 1350]], 6: [[990, 1350]] },
+        signature: '滑嫩蛋包飯搭配多款醬汁，夜市裡想吃飽的好選擇',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%9C%E5%A4%9C%E8%A6%8B%E4%BE%86%E8%9B%8B%E5%8C%85%E9%A3%AF',
+        articleTitle: '忠孝路夜市蛋包飯｜夜夜見來口味一覽',
+        articleUrl: 'https://www.facebook.com/share/1CCtNeTZaZ/?mibextid=wwXIfr',
+      },
+      {
+        id: 'mingren-takoyaki',
+        name: '明仁二代目章魚燒（忠孝夜市店）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '章魚燒', '銅板小吃'],
+        emoji: '🐙',
+        rating: 4.1,
+        reviewCount: 200,
+        address: '台中市南區忠孝路135-7號',
+        hoursText: '週一至五 17:00–23:00、週末 16:00–23:00',
+        schedule: { 1: [[1020, 1380]], 2: [[1020, 1380]], 3: [[1020, 1380]], 4: [[1020, 1380]], 5: [[1020, 1380]], 6: [[960, 1380]], 0: [[960, 1380]] },
+        signature: '現烤章魚燒搭配多種醬料，邊走邊吃超對味',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E4%BB%81%E4%BA%8C%E4%BB%A3%E7%9B%AE%E7%AB%A0%E9%AD%9A%E7%87%92%20%E5%BF%A0%E5%AD%9D%E5%A4%9C%E5%B8%82',
+        articleTitle: '忠孝路夜市散步小食｜章魚燒與銅板美食',
+        articleUrl: 'https://www.facebook.com/share/16DLK7bp25/?mibextid=wwXIfr',
+      },
+      {
+        id: 'zhongxiao-rou-jia-mo',
+        name: '肉一手 肉夾饃（忠孝總店）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', 'IG打卡', '忠孝夜市'],
+        emoji: '🥙',
+        rating: 4.8,
+        reviewCount: 1100,
+        address: '台中市南區忠孝路140-3號',
+        hoursText: '週二至日 17:00–23:00（週一公休）',
+        schedule: { 1: [], 2: [[1020, 1380]], 3: [[1020, 1380]], 4: [[1020, 1380]], 5: [[1020, 1380]], 6: [[1020, 1380]], 0: [[1020, 1380]] },
+        signature: '酥脆餅皮夾入鹹香滷肉，忠孝夜市超高評價排隊小吃',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%82%89%E4%B8%80%E6%89%8B%20%E8%82%89%E5%A4%BE%E9%A5%83%20%E5%BF%A0%E5%AD%9D%E7%B8%BD%E5%BA%97',
+        articleTitle: '忠孝路夜市人氣小吃｜肉一手肉夾饃口味分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'xiaochuan-jia-zhongxiao',
+        name: '小川家（忠孝夜市周邊）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '日式咖哩', '忠孝夜市'],
+        emoji: '🍛',
+        rating: 4.6,
+        reviewCount: 1800,
+        address: '台中市南區民意街50號',
+        hoursText: '週一至三、五至日 17:00–21:30（週四公休）',
+        schedule: { 1: [[1020, 1290]], 2: [[1020, 1290]], 3: [[1020, 1290]], 4: [], 5: [[1020, 1290]], 6: [[1020, 1290]], 0: [[1020, 1290]] },
+        signature: '濃郁日式咖哩飯與丼飯，忠孝夜市巷弄高分小館',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%B7%9D%E5%AE%B6%20%E6%B0%91%E6%84%8F%E8%A1%97%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '忠孝夜市巷弄美食｜小川家日式咖哩飯推薦',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'zhonghua-night-market',
+        name: '中華路夜市',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '台中必吃', '老字號夜市'],
+        emoji: '🏮',
+        rating: 3.9,
+        reviewCount: 10000,
+        address: '台中市中區中華路一段一帶',
+        hoursText: '每日 16:00–04:00',
+        schedule: { 0: [[960, 1440]], 1: [[960, 1440]], 2: [[960, 1440]], 3: [[960, 1440]], 4: [[960, 1440]], 5: [[960, 1440]], 6: [[960, 1440]] },
+        signature: '中區經典老夜市，海產粥、蚵仔煎、刈包與宵夜攤雲集',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '中華路夜市老字號巡禮｜中區宵夜經典小吃',
+        articleUrl: 'https://www.facebook.com/%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E8%8F%AF%E8%B7%AF%E8%A7%80%E5%85%89%E5%A4%9C%E5%B8%82-462217940929040/',
+      },
+      {
+        id: 'chichi-salt-chicken-zhonghua',
+        name: '吃吃雞 ㄙㄨㄚˋ嘴鹹水雞（中華路夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', 'IG打卡', '中華路夜市'],
+        emoji: '🍗',
+        rating: 4.9,
+        reviewCount: 232,
+        address: '台中市中區中華路一段157號',
+        hoursText: '週一至六 18:30–01:00（週日公休）',
+        schedule: { 1: [[1110, 1440]], 2: [[1110, 1440]], 3: [[1110, 1440]], 4: [[1110, 1440]], 5: [[1110, 1440]], 6: [[1110, 1440]], 0: [] },
+        signature: '中華路夜市超高評價鹹水雞攤，清爽涮嘴適合宵夜配飲品',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%90%83%E5%90%83%E9%9B%9E%20%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82',
+        articleTitle: '中華路夜市宵夜必吃｜吃吃雞鹹水雞推薦',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'linji-mochi-zhonghua',
+        name: '林記中華麻糬大王（中華路夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '甜品小吃', '中華路夜市'],
+        emoji: '🍡',
+        rating: 4.0,
+        reviewCount: 476,
+        address: '台中市中區中華路二段4號',
+        hoursText: '每日 17:00–02:00',
+        schedule: { 0: [[1020, 1440]], 1: [[1020, 1440]], 2: [[1020, 1440]], 3: [[1020, 1440]], 4: [[1020, 1440]], 5: [[1020, 1440]], 6: [[1020, 1440]] },
+        signature: 'Q軟麻糬搭配香甜花生與芝麻粉，中華路夜市飯後甜品',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9E%97%E8%A8%98%E4%B8%AD%E8%8F%AF%E9%BA%BB%E7%B3%AC%E5%A4%A7%E7%8E%8B',
+        articleTitle: '中華路夜市甜品｜林記中華麻糬大王介紹',
+        articleUrl: 'https://www.facebook.com/%E5%8F%B0%E4%B8%AD%E6%9E%97%E8%A8%98%E4%B8%AD%E8%8F%AF%E9%BA%BB%E7%B3%AC%E5%A4%A7%E7%8E%8B-103235355974271/?mibextid=LQQJ4d',
+      },
+      {
+        id: 'chenji-oyster-omelette-zhonghua',
+        name: '陳記四十年代老店雞蛋蚵仔煎（中華路夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '古早味', '中華路夜市'],
+        emoji: '🍳',
+        rating: 3.3,
+        reviewCount: 510,
+        address: '台中市中區中華路一段197號',
+        hoursText: '每日 18:00–24:00',
+        schedule: { 0: [[1080, 1440]], 1: [[1080, 1440]], 2: [[1080, 1440]], 3: [[1080, 1440]], 4: [[1080, 1440]], 5: [[1080, 1440]], 6: [[1080, 1440]] },
+        signature: '老字號雞蛋蚵仔煎搭配特製醬汁，中華路懷舊夜市滋味',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%99%B3%E8%A8%98%E5%9B%9B%E5%8D%81%E5%B9%B4%E4%BB%A3%E8%80%81%E5%BA%97%E9%9B%9E%E8%9B%8B%E8%9A%B5%E4%BB%94%E7%85%8E',
+        articleTitle: '中華路夜市懷舊老店｜雞蛋蚵仔煎風味分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'hanxi-night-market',
+        name: '旱溪觀光夜市',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '台中必吃', '大型夜市'],
+        emoji: '🎡',
+        rating: 4.4,
+        reviewCount: 37300,
+        address: '台中市東區旱溪東路一段一帶',
+        hoursText: '週二、四至六 17:00–01:00（週一、三、日公休）',
+        schedule: { 1: [], 2: [[1020, 1440]], 3: [], 4: [[1020, 1440]], 5: [[1020, 1440]], 6: [[1020, 1440]], 0: [] },
+        signature: '攤位超豐富的大型觀光夜市，烤物、炸物、甜品與遊戲攤齊全',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%97%B1%E6%BA%AA%E8%A7%80%E5%85%89%E5%A4%9C%E5%B8%82',
+        articleTitle: '旱溪觀光夜市逛街攻略｜人氣美食與營業日提醒',
+        articleUrl: 'https://www.facebook.com/TaiZhongShiHanXiGuanGuangYeShi/',
+      },
+      {
+        id: 'fanglian-garlic-tofu-hanxi',
+        name: '方臉師傅蒜香豆干（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '銅板小吃', '旱溪夜市'],
+        emoji: '🫘',
+        rating: 4.3,
+        reviewCount: 421,
+        address: '台中市東區旱溪東路一段',
+        hoursText: '週二、四至六 17:30–24:00（週一、三、日公休）',
+        schedule: { 1: [], 2: [[1050, 1440]], 3: [], 4: [[1050, 1440]], 5: [[1050, 1440]], 6: [[1050, 1440]], 0: [] },
+        signature: '蒜香濃郁現滷現切豆干，旱溪夜市排隊人氣攤位',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%96%B9%E8%87%89%E5%B8%AB%E5%82%85%E8%92%9C%E9%A6%99%E8%B1%86%E5%B9%B2%20%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82',
+        articleTitle: '旱溪夜市排隊小食｜方臉師傅蒜香豆干介紹',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'liuliu-bbq-chicken-hanxi',
+        name: '六六燒烤雞排（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '碳烤雞排', '旱溪夜市'],
+        emoji: '🍗',
+        rating: 4.0,
+        reviewCount: 166,
+        address: '台中市東區旱溪東路一段',
+        hoursText: '週二、四至六 17:30–23:30（週一、三、日公休）',
+        schedule: { 1: [], 2: [[1050, 1410]], 3: [], 4: [[1050, 1410]], 5: [[1050, 1410]], 6: [[1050, 1410]], 0: [] },
+        signature: '先炸後烤的醬香雞排，旱溪夜市逛街必拿宵夜',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E5%85%AD%E7%87%92%E7%83%A4%E9%9B%9E%E6%8E%92%20%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82',
+        articleTitle: '旱溪夜市烤物推薦｜六六燒烤雞排風味分享',
+        articleUrl: 'https://www.instagram.com/chicken.six666/',
+      },
+      {
+        id: 'yizhong-street-night-market',
+        name: '一中街夜市',
+        category: 'nightmarket',
+        nightMarketGroup: 'yizhong',
+        tags: ['夜市＆宵夜', '台中必逛', '一中夜市'],
+        emoji: '🎒',
+        rating: 4.3,
+        reviewCount: 49400,
+        address: '台中市北區一中街一帶',
+        hoursText: '週一至五 11:00–22:00、週末 11:00–23:00',
+        schedule: { 1: [[660, 1320]], 2: [[660, 1320]], 3: [[660, 1320]], 4: [[660, 1320]], 5: [[660, 1320]], 6: [[660, 1380]], 0: [[660, 1380]] },
+        signature: '學生與旅客最愛的人氣商圈夜市，雞排、煎餅、滷味與服飾聚集',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E4%B8%AD%E8%A1%97%E5%A4%9C%E5%B8%82',
+        articleTitle: '一中街夜市吃逛指南｜人氣小吃與逛街路線',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'angel-chicken-yizhong',
+        name: '天使雞排（一中店）',
+        category: 'nightmarket',
+        nightMarketGroup: 'yizhong',
+        tags: ['夜市＆宵夜', 'IG打卡', '一中夜市'],
+        emoji: '🍗',
+        rating: 4.8,
+        reviewCount: 9400,
+        address: '台中市北區一中街60號',
+        hoursText: '每日 12:00–23:00',
+        schedule: { 0: [[720, 1380]], 1: [[720, 1380]], 2: [[720, 1380]], 3: [[720, 1380]], 4: [[720, 1380]], 5: [[720, 1380]], 6: [[720, 1380]] },
+        signature: '厚切多汁雞排代表之一，一中街排隊人氣美食',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BD%BF%E9%9B%9E%E6%8E%92%20%E4%B8%80%E4%B8%AD%E5%BA%97',
+        articleTitle: '一中街必吃厚切雞排｜天使雞排口感分享',
+        articleUrl: 'https://page.line.me/klm5255y',
+      },
+      {
+        id: 'yizhong-egg-wrapped-chicken',
+        name: '一中街蛋包雞',
+        category: 'nightmarket',
+        nightMarketGroup: 'yizhong',
+        tags: ['夜市＆宵夜', 'IG打卡', '一中夜市'],
+        emoji: '🥚',
+        rating: 4.7,
+        reviewCount: 1200,
+        address: '台中市北區尊賢街9號（育才南街37號對面）',
+        hoursText: '週一至四 14:00–23:00、週五 13:00–23:00、週末 12:00–23:00',
+        schedule: { 1: [[840, 1380]], 2: [[840, 1380]], 3: [[840, 1380]], 4: [[840, 1380]], 5: [[780, 1380]], 6: [[720, 1380]], 0: [[720, 1380]] },
+        signature: '酥脆蛋衣包裹鮮嫩雞肉與起司風味，一中街創意小吃',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E4%B8%AD%E8%A1%97%E8%9B%8B%E5%8C%85%E9%9B%9E',
+        articleTitle: '一中街創意炸物｜蛋包雞特色與口味介紹',
+        articleUrl: 'https://www.youtube.com/channel/UCs3_vzRA-Fsw79HU0_mdCeg',
+      },
+      {
+        id: 'miaokou-water-caltrop-yizhong',
+        name: '廟口菱角酥＆麥香煎餅（一中街）',
+        category: 'nightmarket',
+        nightMarketGroup: 'yizhong',
+        tags: ['夜市＆宵夜', '銅板小吃', '一中夜市'],
+        emoji: '🥞',
+        rating: 4.9,
+        reviewCount: 87,
+        address: '台中市北區尊賢街9號（育才南街39號對面）',
+        hoursText: '週一至三 15:30–22:00、週五 15:30–22:30、週末 13:30–22:30（週四公休）',
+        schedule: { 1: [[930, 1320]], 2: [[930, 1320]], 3: [[930, 1320]], 4: [], 5: [[930, 1350]], 6: [[810, 1350]], 0: [[810, 1350]] },
+        signature: '香酥菱角酥與麥香煎餅，一中街超高分平價點心攤',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BB%9F%E5%8F%A3%E8%8F%B1%E8%A7%92%E9%85%A5%20%E9%BA%A5%E9%A6%99%E7%85%8E%E9%A4%85%20%E4%B8%80%E4%B8%AD%E8%A1%97',
+        articleTitle: '一中街平價點心｜菱角酥與麥香煎餅推薦',
+        articleUrl: 'https://www.instagram.com/sweet860909',
+      },
+      {
+        id: 'fengrin-ice-yizhong',
+        name: '一中豐仁冰',
+        category: 'streetfood',
+        nightMarketGroup: 'yizhong',
+        tags: ['路邊小吃攤', '台中必吃', '冰品'],
+        emoji: '🍨',
+        rating: 4.2,
+        reviewCount: 2500,
+        address: '台中市北區育才街3巷4-6號',
+        hoursText: '週一三至日 12:00–22:00（週二公休）',
+        schedule: { 1: [[720, 1320]], 2: [], 3: [[720, 1320]], 4: [[720, 1320]], 5: [[720, 1320]], 6: [[720, 1320]], 0: [[720, 1320]] },
+        signature: '酸梅冰搭蜜花豆與冰淇淋，經典台式消暑冰品',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E4%B8%AD%E8%B1%90%E4%BB%81%E5%86%B0',
+        articleTitle: '台中傳統冰品老店｜豐仁冰酸甜滋味回顧',
+        articleUrl: 'https://www.facebook.com/fengren1946',
+      },
+      {
+        id: 'chichi-salt-chicken',
+        name: '吃吃雞鹹水雞（中區攤位）',
+        category: 'streetfood',
+        nightMarketGroup: 'other_street',
+        tags: ['路邊小吃攤', 'IG打卡', '宵夜'],
+        emoji: '🍗',
+        rating: 4.6,
+        reviewCount: 850,
+        address: '台中市中區自由路二段周邊',
+        hoursText: '每日 17:00–23:30',
+        schedule: { 0: [[1020, 1410]], 1: [[1020, 1410]], 2: [[1020, 1410]], 3: [[1020, 1410]], 4: [[1020, 1410]], 5: [[1020, 1410]], 6: [[1020, 1410]] },
+        signature: '清爽鹹香去骨雞肉與時蔬，搭配椒麻或蒜香超涮嘴',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E4%B8%AD%E5%8D%80%20%E9%B9%B9%E6%B0%B4%E9%9B%9E',
+        articleTitle: '台中宵夜小食｜鹹水雞與路邊攤點餐攻略',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'aquan-gua-bao',
+        name: '阿全割包担',
+        category: 'streetfood',
+        nightMarketGroup: 'zhonghua',
+        tags: ['路邊小吃攤', '台中必吃', '古早味'],
+        emoji: '🥙',
+        rating: 3.9,
+        reviewCount: 833,
+        address: '台中市中區中華路一段145號',
+        hoursText: '週一二四至日 16:00–03:00（週三公休）',
+        schedule: { 1: [[960, 1440]], 2: [[960, 1440]], 3: [], 4: [[960, 1440]], 5: [[960, 1440]], 6: [[960, 1440]], 0: [[960, 1440]] },
+        signature: '鬆軟刈包夾滷肉、花生粉與酸菜，中華路傳統攤車好滋味',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E5%85%A8%E5%89%B2%E5%8C%85%E6%8B%85%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '中區路邊攤尋味｜傳統刈包與古早味小吃',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'old-tailor-bistro',
+        name: '老裁縫',
+        category: 'souvenir',
+        tags: ['IG打卡', '餐酒小酌', '復古氛圍'],
+        emoji: '🧵',
+        rating: 4.6,
+        reviewCount: 1320,
+        address: '台中市中區民權路一帶',
+        hoursText: '每日 18:00–01:00',
+        schedule: { 0: [[1080, 1440]], 1: [[1080, 1440]], 2: [[1080, 1440]], 3: [[1080, 1440]], 4: [[1080, 1440]], 5: [[1080, 1440]], 6: [[1080, 1440]] },
+        signature: '復古懷舊風格小酌空間，適合夜晚放鬆聊天',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%80%81%E8%A3%81%E7%B8%AB%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '台中復古夜生活｜老裁縫空間與小酌體驗',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'abv-mediterranean',
+        name: 'ABV 地中海餐酒館（台中店）',
+        category: 'musteat',
+        tags: ['台中必吃', '異國料理', '精釀啤酒'],
+        emoji: '🍽️',
+        rating: 4.6,
+        reviewCount: 3800,
+        address: '台中市西區台灣大道二段320號',
+        hoursText: '每日 12:00–01:30',
+        schedule: { 0: [[720, 1440]], 1: [[720, 1440]], 2: [[720, 1440]], 3: [[720, 1440]], 4: [[720, 1440]], 5: [[720, 1440]], 6: [[720, 1440]] },
+        signature: '地中海多國料理搭配數百款精釀啤酒，聚餐超有氣氛',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=ABV%20%E5%9C%B0%E4%B8%AD%E6%B5%B7%E9%A4%90%E9%85%92%E9%A4%A8%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '地中海風味與精釀啤酒｜ABV 餐酒館推薦',
+        articleUrl: 'https://www.abv.com.tw/',
+      },
+      {
+        id: 'little-chili-noodles',
+        name: '50年小辣椒炒麵爌肉飯',
+        category: 'streetfood',
+        nightMarketGroup: 'other_street',
+        tags: ['路邊小吃攤', '台中必吃', '炒麵爌肉飯'],
+        emoji: '🌶️',
+        rating: 4.4,
+        reviewCount: 1580,
+        address: '台中市中區成功路與三民路周邊',
+        hoursText: '每日 06:30–14:00',
+        schedule: { 0: [[390, 840]], 1: [[390, 840]], 2: [[390, 840]], 3: [[390, 840]], 4: [[390, 840]], 5: [[390, 840]], 6: [[390, 840]] },
+        signature: '台中經典炒麵搭爌肉與辣椒醬，早午餐份量十足',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%20%E5%B0%8F%E8%BE%A3%E6%A4%92%E7%82%92%E9%BA%B5%E7%85%B1%E8%82%89%E9%A3%AF',
+        articleTitle: '台中早午餐靈魂｜炒麵爌肉飯與辣椒醬搭配',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'wanjia-black-and-white-cut',
+        name: '萬家黑白切',
+        category: 'streetfood',
+        nightMarketGroup: 'other_street',
+        tags: ['路邊小吃攤', '台中必吃', '黑白切'],
+        emoji: '🥢',
+        rating: 4.5,
+        reviewCount: 920,
+        address: '台中市中區中華路二段周邊',
+        hoursText: '每日 17:00–24:00',
+        schedule: { 0: [[1020, 1440]], 1: [[1020, 1440]], 2: [[1020, 1440]], 3: [[1020, 1440]], 4: [[1020, 1440]], 5: [[1020, 1440]], 6: [[1020, 1440]] },
+        signature: '現切豬雜、粉腸與清湯，在地人最愛的台式黑白切',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%20%E8%90%AC%E5%AE%B6%E9%BB%91%E7%99%BD%E5%88%87',
+        articleTitle: '台式黑白切怎麼點？中區在地小吃攤指南',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'station-showtime-food',
+        name: '站前秀泰生活美食街',
+        category: 'souvenir',
+        tags: ['台中必逛', '台中必吃', '百貨美食'],
+        emoji: '🎬',
+        rating: 4.3,
+        reviewCount: 15800,
+        address: '台中市東區南京路76號',
+        hoursText: '週一至五 11:00–22:00、週末 10:30–22:00',
+        schedule: { 1: [[660, 1320]], 2: [[660, 1320]], 3: [[660, 1320]], 4: [[660, 1320]], 5: [[660, 1320]], 6: [[630, 1320]], 0: [[630, 1320]] },
+        signature: '火車站前步行可達，看電影、逛街與多元餐飲一次滿足',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E7%AB%99%E5%89%8D%E7%A7%80%E6%B3%B0%E7%94%9F%E6%B4%BB',
+        articleTitle: '台中火車站前逛街吃飯｜站前秀泰美食與購物亮點',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'lalaport-taichung',
+        name: 'Mitsui Shopping Park LaLaport 台中',
+        category: 'souvenir',
+        tags: ['台中必逛', '伴手禮', '大型商場'],
+        emoji: '🛍️',
+        rating: 4.5,
+        reviewCount: 34200,
+        address: '台中市東區進德路600號',
+        hoursText: '週一至五 11:00–22:00、週末 10:30–22:00',
+        schedule: { 1: [[660, 1320]], 2: [[660, 1320]], 3: [[660, 1320]], 4: [[660, 1320]], 5: [[660, 1320]], 6: [[630, 1320]], 0: [[630, 1320]] },
+        signature: '南館與北館豐富日系品牌、美食街與伴手禮櫃位',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=LaLaport%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: 'LaLaport 台中逛街攻略｜美食櫃位與伴手禮推薦',
+        articleUrl: 'https://www.mitsui-shopping-park.com.tw/lalaport/taichung/',
+      },
+      {
+        id: 'new-era-taichung',
+        name: '大魯閣新時代購物中心',
+        category: 'souvenir',
+        tags: ['台中必逛', '親子友善', '美食街'],
+        emoji: '🎡',
+        rating: 4.2,
+        reviewCount: 14100,
+        address: '台中市東區復興路四段186號',
+        hoursText: '週一至五 11:00–22:00、週末 10:30–22:00',
+        schedule: { 1: [[660, 1320]], 2: [[660, 1320]], 3: [[660, 1320]], 4: [[660, 1320]], 5: [[660, 1320]], 6: [[630, 1320]], 0: [[630, 1320]] },
+        signature: '靠近後火車站，集結主題餐廳、影城與娛樂設施',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%AD%AF%E9%96%A3%E6%96%B0%E6%99%82%E4%BB%A3%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83',
+        articleTitle: '台中後站逛街去處｜大魯閣新時代吃喝玩樂整理',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'jiguang-street-snacks',
+        name: '繼光街商圈小吃攤',
+        category: 'streetfood',
+        nightMarketGroup: 'other_street',
+        tags: ['路邊小吃攤', '台中必逛', '炸物小吃'],
+        emoji: '🍗',
+        rating: 4.1,
+        reviewCount: 5200,
+        address: '台中市中區繼光街一帶',
+        hoursText: '每日 11:00–22:00',
+        schedule: { 0: [[660, 1320]], 1: [[660, 1320]], 2: [[660, 1320]], 3: [[660, 1320]], 4: [[660, 1320]], 5: [[660, 1320]], 6: [[660, 1320]] },
+        signature: '步行即可抵達的熱鬧商圈，各式炸物、飲品與小吃攤',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%20%E7%B9%BC%E5%85%89%E8%A1%97%E5%95%86%E5%9C%88',
+        articleTitle: '繼光街商圈散步小吃｜站前步行可到的人氣攤位',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'chen-ming-tong-braised-pork',
+        name: '陳明統爌肉飯',
+        category: 'musteat',
+        tags: ['台中必吃', '爌肉飯', '老字號'],
+        emoji: '🍖',
+        rating: 4.3,
+        reviewCount: 4900,
+        address: '台中市東區忠孝路304號',
+        hoursText: '週一至六 10:30–20:00（週日公休）',
+        schedule: { 1: [[630, 1200]], 2: [[630, 1200]], 3: [[630, 1200]], 4: [[630, 1200]], 5: [[630, 1200]], 6: [[630, 1200]], 0: [] },
+        signature: '鹹香入味爌肉與酸菜搭配白飯，忠孝路人氣老店',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%99%B3%E6%98%8E%E7%B5%B1%E7%85%B1%E8%82%89%E9%A3%AF',
+        articleTitle: '忠孝路爌肉飯老店｜陳明統爌肉飯食記分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'xing-fa-ting-honey-beans',
+        name: '幸發亭蜜豆冰（台中創始店）',
+        category: 'musteat',
+        tags: ['台中必吃', '冰品甜湯', '伴手禮'],
+        emoji: '🍧',
+        rating: 4.3,
+        reviewCount: 3600,
+        address: '台中市中區台灣大道一段137號',
+        hoursText: '每日 10:30–21:00',
+        schedule: { 0: [[630, 1260]], 1: [[630, 1260]], 2: [[630, 1260]], 3: [[630, 1260]], 4: [[630, 1260]], 5: [[630, 1260]], 6: [[630, 1260]] },
+        signature: '古早味蜜豆冰與香蕉清冰，中區經典消暑甜品',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B9%B8%E7%99%BC%E4%BA%AD%E8%9C%9C%E8%B1%86%E5%86%B0',
+        articleTitle: '台中蜜豆冰創始老店｜幸發亭冰品特色',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'li-chuan-river-walk',
+        name: '綠川水岸廊道',
+        category: 'souvenir',
+        tags: ['台中必逛', 'IG打卡', '夜景散步'],
+        emoji: '✨',
+        rating: 4.4,
+        reviewCount: 8900,
+        address: '台中市中區綠川西街與成功路交界一帶',
+        hoursText: '全天候開放',
+        schedule: { 0: [[0, 1440]], 1: [[0, 1440]], 2: [[0, 1440]], 3: [[0, 1440]], 4: [[0, 1440]], 5: [[0, 1440]], 6: [[0, 1440]] },
+        signature: '緊鄰火車站的親水步道，夜晚燈飾浪漫適合散步',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%B6%A0%E5%B7%9D%E6%B0%B4%E5%B2%B8%E5%BB%8A%E9%81%93',
+        articleTitle: '台中火車站旁散步景點｜綠川水岸廊道與周邊美食',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'liu-chuan-waterfront',
+        name: '柳川水岸景觀步道',
+        category: 'souvenir',
+        tags: ['台中必逛', '散步景點', 'IG打卡'],
+        emoji: '🌊',
+        rating: 4.4,
+        reviewCount: 7400,
+        address: '台中市中區柳川西路三段一帶',
+        hoursText: '全天候開放',
+        schedule: { 0: [[0, 1440]], 1: [[0, 1440]], 2: [[0, 1440]], 3: [[0, 1440]], 4: [[0, 1440]], 5: [[0, 1440]], 6: [[0, 1440]] },
+        signature: '都市中的清幽水岸步道，串聯中區老街與特色小店',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9F%B3%E5%B7%9D%E6%B0%B4%E5%B2%B8%E6%99%AF%E8%A7%80%E6%AD%A5%E9%81%93',
+        articleTitle: '柳川水岸漫步｜中區散策路線與美食推薦',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'hong-rui-zhen-sandwich',
+        name: '洪瑞珍餅店（自由路店）',
+        category: 'souvenir',
+        tags: ['伴手禮', '台中必吃', '三明治'],
+        emoji: '🥪',
+        rating: 4.3,
+        reviewCount: 2900,
+        address: '台中市中區自由路二段36號附近',
+        hoursText: '每日 09:00–21:30',
+        schedule: { 0: [[540, 1290]], 1: [[540, 1290]], 2: [[540, 1290]], 3: [[540, 1290]], 4: [[540, 1290]], 5: [[540, 1290]], 6: [[540, 1290]] },
+        signature: '柔軟吐司夾蛋皮與美乃滋，旅途攜帶方便的人氣點心',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B4%AA%E7%91%9E%E7%8F%8D%E9%A4%85%E5%BA%97%20%E8%87%AA%E7%94%B1%E8%B7%AF',
+        articleTitle: '台式經典三明治｜洪瑞珍火腿蛋三明治分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'zhongxiao-stinky-tofu',
+        name: '忠孝路脆皮臭豆腐攤',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '路邊小吃攤', '銅板小吃'],
+        emoji: '🧄',
+        rating: 4.4,
+        reviewCount: 1650,
+        address: '台中市南區忠孝路夜市段',
+        hoursText: '每日 16:30–23:00',
+        schedule: { 0: [[990, 1380]], 1: [[990, 1380]], 2: [[990, 1380]], 3: [[990, 1380]], 4: [[990, 1380]], 5: [[990, 1380]], 6: [[990, 1380]] },
+        signature: '外酥內嫩臭豆腐配爽脆台式泡菜，夜市必吃',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BF%A0%E5%AD%9D%E8%B7%AF%E5%A4%9C%E5%B8%82%20%E8%87%AD%E8%B1%86%E8%85%90',
+        articleTitle: '忠孝夜市必吃炸物｜酥脆臭豆腐與泡菜搭配',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'zhonghua-seafood-congee',
+        name: '中華路海產粥宵夜攤',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '台中必吃', '海產粥'],
+        emoji: '🦐',
+        rating: 4.3,
+        reviewCount: 1280,
+        address: '台中市中區中華路夜市段',
+        hoursText: '每日 17:30–24:00',
+        schedule: { 0: [[1050, 1440]], 1: [[1050, 1440]], 2: [[1050, 1440]], 3: [[1050, 1440]], 4: [[1050, 1440]], 5: [[1050, 1440]], 6: [[1050, 1440]] },
+        signature: '鮮甜高湯與豐富海料現煮粥品，夜晚暖胃首選',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82%20%E6%B5%B7%E7%94%A2%E7%B2%A5',
+        articleTitle: '中華路夜市暖胃宵夜｜現煮海產粥推薦',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'station-egg-tart-shop',
+        name: '站前手工蛋塔與酥餅舖',
+        category: 'souvenir',
+        tags: ['伴手禮', 'IG打卡', '下午茶'],
+        emoji: '🥧',
+        rating: 4.4,
+        reviewCount: 780,
+        address: '台中市中區中正路與建國路周邊',
+        hoursText: '每日 10:30–20:30',
+        schedule: { 0: [[630, 1230]], 1: [[630, 1230]], 2: [[630, 1230]], 3: [[630, 1230]], 4: [[630, 1230]], 5: [[630, 1230]], 6: [[630, 1230]] },
+        signature: '層次酥脆塔皮與奶香內餡，適合帶上火車當點心',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E7%81%AB%E8%BB%8A%E7%AB%99%20%E8%9B%8B%E5%A1%94',
+        articleTitle: '火車站周邊伴手禮與點心｜酥香蛋塔推薦',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'zhongqu-sweet-soup-cart',
+        name: '中區古早味粉圓甜湯攤',
+        category: 'streetfood',
+        nightMarketGroup: 'other_street',
+        tags: ['路邊小吃攤', '甜品冰品', '銅板小吃'],
+        emoji: '🧋',
+        rating: 4.5,
+        reviewCount: 640,
+        address: '台中市中區成功路與中華路交界一帶',
+        hoursText: '每日 15:00–22:30',
+        schedule: { 0: [[900, 1350]], 1: [[900, 1350]], 2: [[900, 1350]], 3: [[900, 1350]], 4: [[900, 1350]], 5: [[900, 1350]], 6: [[900, 1350]] },
+        signature: 'Q彈手工粉圓與古早味糖水，銅板價消暑解渴',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E4%B8%AD%E5%8D%80%20%E7%B2%89%E5%9C%93%20%E5%B0%8F%E5%90%83',
+        articleTitle: '中區銅板甜湯｜Q彈粉圓與古早味冰飲',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'meet-washoku-station',
+        name: '遇見和食台中火車站店（鐵鹿大街）',
+        category: 'musteat',
+        tags: ['台中必吃', '日式定食', '車站美食'],
+        emoji: '🍱',
+        rating: 4.7,
+        reviewCount: 429,
+        address: '台中市中區臺灣大道一段1號（鐵鹿大街）',
+        hoursText: '每日 11:00–20:30',
+        schedule: { 0: [[660, 1230]], 1: [[660, 1230]], 2: [[660, 1230]], 3: [[660, 1230]], 4: [[660, 1230]], 5: [[660, 1230]], 6: [[660, 1230]] },
+        signature: '精緻日式定食與家常料理，車站內想吃飽吃巧的好去處',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%81%87%E8%A6%8B%E5%92%8C%E9%A3%9F%E5%8F%B0%E4%B8%AD%E7%81%AB%E8%BB%8A%E7%AB%99%E5%BA%97',
+        articleTitle: '鐵鹿大街日式定食｜遇見和食餐點推薦',
+        articleUrl: 'https://www.facebook.com/meet0920/',
+      },
+      {
+        id: 'danwalou-taichung-station',
+        name: '丹瓦樓 臺中車站店',
+        category: 'musteat',
+        tags: ['台中必吃', '中式料理', '宵夜聚餐'],
+        emoji: '🥢',
+        rating: 4.0,
+        reviewCount: 145,
+        address: '台中市東區復興路四段199號',
+        hoursText: '每日 17:00–01:00',
+        schedule: { 0: [[1020, 1440]], 1: [[1020, 1440]], 2: [[1020, 1440]], 3: [[1020, 1440]], 4: [[1020, 1440]], 5: [[1020, 1440]], 6: [[1020, 1440]] },
+        signature: '靠近後火車站商圈，晚餐到宵夜都能享用的聚餐好選擇',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%B9%E7%93%A6%E6%A8%93%20%E8%87%BA%E4%B8%AD%E8%BB%8A%E7%AB%99%E5%BA%97',
+        articleTitle: '台中後站晚餐宵夜｜丹瓦樓聚餐特色',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'fafne-patisserie-gongyi',
+        name: '法芙妮｜烘焙甜點（台中公益店）',
+        category: 'souvenir',
+        tags: ['伴手禮', 'IG打卡', '法式甜點'],
+        emoji: '🧁',
+        rating: 4.4,
+        reviewCount: 1600,
+        address: '台中市西區公益路153號',
+        hoursText: '每日 09:00–22:30',
+        schedule: { 0: [[540, 1350]], 1: [[540, 1350]], 2: [[540, 1350]], 3: [[540, 1350]], 4: [[540, 1350]], 5: [[540, 1350]], 6: [[540, 1350]] },
+        signature: '蛋糕、塔類與泡芙等手工烘焙甜點，適合午茶與送禮',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%95%E8%8A%99%E5%A6%AE%E7%83%98%E7%84%99%E7%94%9C%E9%BB%9E%E5%8F%B0%E4%B8%AD%E5%85%AC%E7%9B%8A%E5%BA%97',
+        articleTitle: '台中手作甜點推薦｜法芙妮烘焙甜點與禮盒',
+        articleUrl: 'https://www.facebook.com/fafne.888/',
+      },
+      {
+        id: 'mushe-late-night-cafe',
+        name: '睦舍｜深夜咖啡廳',
+        category: 'souvenir',
+        tags: ['IG打卡', '深夜咖啡', '逛街歇腳'],
+        emoji: '☕',
+        rating: 4.5,
+        reviewCount: 291,
+        address: '台中市西區長春街52號',
+        hoursText: '週二至日 14:00–02:00（週一公休）',
+        schedule: { 1: [], 2: [[840, 1440]], 3: [[840, 1440]], 4: [[840, 1440]], 5: [[840, 1440]], 6: [[840, 1440]], 0: [[840, 1440]] },
+        signature: '營業到凌晨的放鬆咖啡館，適合夜晚散步後喝杯咖啡聊天',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%9D%A6%E8%88%8D%20%E6%B7%B1%E5%A4%9C%E5%92%96%E5%95%A1%E5%BB%B3%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '台中深夜咖啡提案｜睦舍營業時段與氛圍',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'liangqier-cat-late-cafe',
+        name: '倆柒貳貓・深夜咖啡',
+        category: 'souvenir',
+        tags: ['IG打卡', '深夜咖啡', '貓咪療癒'],
+        emoji: '🐱',
+        rating: 4.1,
+        reviewCount: 257,
+        address: '台中市西區忠誠街63號1樓',
+        hoursText: '每日 18:00–01:00',
+        schedule: { 0: [[1080, 1440]], 1: [[1080, 1440]], 2: [[1080, 1440]], 3: [[1080, 1440]], 4: [[1080, 1440]], 5: [[1080, 1440]], 6: [[1080, 1440]] },
+        signature: '夜晚限定咖啡小館，溫馨氛圍適合旅途尾聲放空',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%80%86%E6%9F%92%E8%B2%B3%E8%B2%93%E6%B7%B1%E5%A4%9C%E5%92%96%E5%95%A1',
+        articleTitle: '西區夜間咖啡館｜倆柒貳貓深夜咖啡分享',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'maoworm-taichung',
+        name: '貓蚯蚓 Maoworm',
+        category: 'souvenir',
+        tags: ['IG打卡', '台中必逛', '特色小店'],
+        emoji: '✨',
+        rating: 4.7,
+        reviewCount: 110,
+        address: '台中市西區大全街1號',
+        hoursText: '每日 18:00–01:30',
+        schedule: { 0: [[1080, 1440]], 1: [[1080, 1440]], 2: [[1080, 1440]], 3: [[1080, 1440]], 4: [[1080, 1440]], 5: [[1080, 1440]], 6: [[1080, 1440]] },
+        signature: '高分好評夜間特色店鋪，適合喜歡挖寶與慢步探索的旅人',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B2%9B%E8%9A%AF%E8%9A%93%20Maoworm%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '台中夜間質感小店｜貓蚯蚓 Maoworm 探索',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'drinkstore-taichung-station',
+        name: 'Drinkstore 水雲朵 台中站前店',
+        category: 'drinks',
+        tags: ['手搖杯', '台中必吃', '車站步行'],
+        emoji: '🥤',
+        rating: 4.5,
+        reviewCount: 272,
+        address: '台中市中區臺灣大道一段6號',
+        hoursText: '每日 10:00–22:00',
+        schedule: { 0: [[600, 1320]], 1: [[600, 1320]], 2: [[600, 1320]], 3: [[600, 1320]], 4: [[600, 1320]], 5: [[600, 1320]], 6: [[600, 1320]] },
+        signature: '站前手搖飲人氣店，清爽茶飲與特調飲品搭車好方便',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Drinkstore%E6%B0%B4%E9%9B%B2%E6%9C%B5%E5%8F%B0%E4%B8%AD%E7%AB%99%E5%89%8D%E5%BA%97',
+        articleTitle: '站前手搖飲推薦｜Drinkstore 水雲朵站前店',
+        articleUrl: 'https://www.instagram.com/drinkstore1222/',
+      },
+      {
+        id: 'teatop-taichung-station',
+        name: 'TEATOP 第一味 台中車站店',
+        category: 'drinks',
+        tags: ['手搖杯', '台中必吃', '高山青茶'],
+        emoji: '🍵',
+        rating: 4.8,
+        reviewCount: 383,
+        address: '台中市中區中山路26號',
+        hoursText: '週一至四 10:00–21:00、週五至日 10:00–22:00',
+        schedule: { 1: [[600, 1260]], 2: [[600, 1260]], 3: [[600, 1260]], 4: [[600, 1260]], 5: [[600, 1320]], 6: [[600, 1320]], 0: [[600, 1320]] },
+        signature: '主打自家茶園青茶與特色茶飲，站前高評價手搖店',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=TEATOP%20First%20Flavor%20Taichung%20Station',
+        articleTitle: '茶控必喝手搖｜TEATOP 第一味台中車站店',
+        articleUrl: 'https://www.teatop.com.tw/',
+      },
+      {
+        id: 'macu-taichung-fuxing',
+        name: '麻古茶坊 台中車站復興店',
+        category: 'drinks',
+        tags: ['手搖杯', 'IG打卡', '果粒飲品'],
+        emoji: '🥭',
+        rating: 4.0,
+        reviewCount: 203,
+        address: '台中市東區復興路四段106號',
+        hoursText: '每日 09:00–21:30',
+        schedule: { 0: [[540, 1290]], 1: [[540, 1290]], 2: [[540, 1290]], 3: [[540, 1290]], 4: [[540, 1290]], 5: [[540, 1290]], 6: [[540, 1290]] },
+        signature: '人氣果粒茶飲與芝芝系列，早上九點就開門很貼心',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%BA%BB%E5%8F%A4%E8%8C%B6%E5%9D%8A%20%E5%8F%B0%E4%B8%AD%E8%BB%8A%E7%AB%99%E5%BE%A9%E8%88%88%E5%BA%97',
+        articleTitle: '人氣手搖飲指南｜麻古茶坊必點品項分享',
+        articleUrl: 'https://www.eathere.com.tw/MaceWebPhone/storelist.php?Q2hhqscrgnaW5JRD0zNDUwMTEx',
+      },
+      {
+        id: 'lianwa-tea-backstation',
+        name: '煉瓦良茶 台中後站店',
+        category: 'drinks',
+        tags: ['手搖杯', '鮮奶茶', '後站商圈'],
+        emoji: '🥛',
+        rating: 4.8,
+        reviewCount: 258,
+        address: '台中市東區復興路四段156號1樓',
+        hoursText: '每日 10:00–22:00',
+        schedule: { 0: [[600, 1320]], 1: [[600, 1320]], 2: [[600, 1320]], 3: [[600, 1320]], 4: [[600, 1320]], 5: [[600, 1320]], 6: [[600, 1320]] },
+        signature: '主打濃郁鮮奶茶系列，後站逛街或搭車前來一杯剛剛好',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E7%85%89%E7%93%A6%E8%89%AF%E8%8C%B6-%E5%8F%B0%E4%B8%AD%E5%BE%8C%E7%AB%99%E5%BA%97',
+        articleTitle: '台中後站鮮奶茶｜煉瓦良茶口味與點餐資訊',
+        articleUrl: 'https://store.dudooeat.com/order/store/84c3299ca9e24e4cb0389ed956db118e',
+      },
+      {
+        id: 'decheng-fuxing-plan',
+        name: '得正 #復興計劃',
+        category: 'drinks',
+        tags: ['手搖杯', 'IG打卡', '焙茶烏龍'],
+        emoji: '🧋',
+        rating: 2.8,
+        reviewCount: 249,
+        address: '台中市東區復興路四段134號',
+        hoursText: '每日 10:00–21:30',
+        schedule: { 0: [[600, 1290]], 1: [[600, 1290]], 2: [[600, 1290]], 3: [[600, 1290]], 4: [[600, 1290]], 5: [[600, 1290]], 6: [[600, 1290]] },
+        signature: '以焙茶與烏龍茶為特色的簡約系手搖店，鄰近後火車站',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BE%97%E6%AD%A3%23%E5%BE%A9%E8%88%88%E8%A8%88%E5%8A%83',
+        articleTitle: '焙茶與烏龍手搖｜得正特色茶飲介紹',
+        articleUrl: 'https://order.nidin.shop/menu/27616/',
+      },
+      {
+        id: 'shipai-zhonghua',
+        name: '十杯 Spade Tea 台中中華店',
+        category: 'drinks',
+        tags: ['手搖杯', '原茶專賣', '中華路'],
+        emoji: '🫖',
+        rating: 3.8,
+        reviewCount: 116,
+        address: '台中市中區中華路一段94號',
+        hoursText: '週一二四至日 13:00–23:00（週三公休）',
+        schedule: { 1: [[780, 1380]], 2: [[780, 1380]], 3: [], 4: [[780, 1380]], 5: [[780, 1380]], 6: [[780, 1380]], 0: [[780, 1380]] },
+        signature: '專注茶葉風味與比例的手搖茶飲，晚上逛中華路也能買',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E6%9D%AF%20Spade%20Tea%E5%8F%B0%E4%B8%AD%E4%B8%AD%E8%8F%AF%E5%BA%97',
+        articleTitle: '中區手搖茶飲｜十杯茶香風味分享',
+        articleUrl: 'https://www.facebook.com/%E5%8D%81%E6%9D%AF-%E6%A5%B5%E8%87%B4%E6%89%8B%E6%90%96%E8%8C%B6%E9%A3%B2-%E5%8F%B0%E4%B8%AD%E7%BE%8E%E6%9D%91%E5%8D%97%E5%BA%97-104805318155921',
+      },
+      {
+        id: 'teatop-rixin',
+        name: 'TEA TOP 第一味 台中日新店',
+        category: 'drinks',
+        tags: ['手搖杯', '宵夜飲料', '台灣好茶'],
+        emoji: '🍵',
+        rating: 4.7,
+        reviewCount: 461,
+        address: '台中市中區中山路336號',
+        hoursText: '每日 11:00–02:00',
+        schedule: { 0: [[0, 120], [660, 1440]], 1: [[0, 120], [660, 1440]], 2: [[0, 120], [660, 1440]], 3: [[0, 120], [660, 1440]], 4: [[0, 120], [660, 1440]], 5: [[0, 120], [660, 1440]], 6: [[0, 120], [660, 1440]] },
+        signature: '營業至凌晨兩點的宵夜手搖選擇，中區晚歸族好夥伴',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=TEA%20TOP%E7%AC%AC%E4%B8%80%E5%91%B3%20%E5%8F%B0%E4%B8%AD%E6%97%A5%E6%96%B0%E5%BA%97',
+        articleTitle: '中區深夜手搖店｜TEA TOP 日新店營業時段',
+        articleUrl: 'https://order.nidin.shop/menu/21915',
+      },
+      {
+        id: 'blike-gongyi',
+        name: 'BLIKE 奶茶專門 台中公益店',
+        category: 'drinks',
+        tags: ['手搖杯', 'IG打卡', '奶茶專門'],
+        emoji: '🧋',
+        rating: 4.7,
+        reviewCount: 2500,
+        address: '台中市西區公益路93號',
+        hoursText: '每日 10:00–21:00',
+        schedule: { 0: [[600, 1260]], 1: [[600, 1260]], 2: [[600, 1260]], 3: [[600, 1260]], 4: [[600, 1260]], 5: [[600, 1260]], 6: [[600, 1260]] },
+        signature: '高人氣奶茶專門店，多款茶底與奶香比例深受奶茶控喜愛',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=BLIKE%20%E5%A5%B6%E8%8C%B6%E5%B0%88%E9%96%80%20%E5%8F%B0%E4%B8%AD%E5%85%AC%E7%9B%8A%E5%BA%97',
+        articleTitle: '台中奶茶專門店｜BLIKE 公益店人氣品項',
+        articleUrl: 'https://order.nidin.shop/brand/blikebrand',
+      },
+      {
+        id: 'five-minutes-more-yizhong',
+        name: '再睡5分鐘 台中一中店',
+        category: 'drinks',
+        tags: ['手搖杯', 'IG打卡', '奶蓋飲品'],
+        emoji: '😴',
+        rating: 4.6,
+        reviewCount: 3300,
+        address: '台中市北區尊賢街7號1樓',
+        hoursText: '每日 11:05–22:00',
+        schedule: { 0: [[665, 1320]], 1: [[665, 1320]], 2: [[665, 1320]], 3: [[665, 1320]], 4: [[665, 1320]], 5: [[665, 1320]], 6: [[665, 1320]] },
+        signature: '可愛療癒系品牌形象與棉密奶蓋茶飲，逛街打卡熱門店',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%86%8D%E7%9D%A15%E5%88%86%E9%90%98%20-%20%E5%8F%B0%E4%B8%AD%E4%B8%80%E4%B8%AD%E5%BA%97',
+        articleTitle: '療癒系手搖飲｜再睡5分鐘人氣奶蓋與茶飲',
+        articleUrl: 'https://ocard.co/w/lLD20l?m=invite_page&s=mk0nXx',
+      },
+      {
+        id: 'aniceholiday-meicun',
+        name: '一沐日 台中美村店',
+        category: 'drinks',
+        tags: ['手搖杯', '台中必吃', '特色配料'],
+        emoji: '☀️',
+        rating: 4.0,
+        reviewCount: 620,
+        address: '台中市西區美村路一段163號',
+        hoursText: '週一至五 10:00–22:00、週末 11:00–22:00',
+        schedule: { 1: [[600, 1320]], 2: [[600, 1320]], 3: [[600, 1320]], 4: [[600, 1320]], 5: [[600, 1320]], 6: [[660, 1320]], 0: [[660, 1320]] },
+        signature: '台中發跡人氣手搖品牌，粉粿與多樣特色茶飲超受歡迎',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%B2%90%E6%97%A5%20%E5%8F%B0%E4%B8%AD%E7%BE%8E%E6%9D%91%E5%BA%97',
+        articleTitle: '台中在地手搖代表｜一沐日必喝飲品推薦',
+        articleUrl: 'https://www.aniceholiday.com.tw/',
+      },
+      {
+        id: 'brian-tea-cmp',
+        name: '布萊恩紅茶 台中勤美店',
+        category: 'drinks',
+        tags: ['手搖杯', '紅茶專賣', '草悟道周邊'],
+        emoji: '🧋',
+        rating: 4.1,
+        reviewCount: 465,
+        address: '台中市西區美村路一段145號',
+        hoursText: '每日 10:00–22:00',
+        schedule: { 0: [[600, 1320]], 1: [[600, 1320]], 2: [[600, 1320]], 3: [[600, 1320]], 4: [[600, 1320]], 5: [[600, 1320]], 6: [[600, 1320]] },
+        signature: '講究茶葉品種與烘焙香氣的紅茶專賣，適合散步解渴',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B8%83%E8%90%8A%E6%81%A9%E7%B4%85%E8%8C%B6%20%E5%8F%B0%E4%B8%AD%E5%8B%A4%E7%BE%8E%E5%BA%97',
+        articleTitle: '紅茶控必看｜布萊恩紅茶茶香風味介紹',
+        articleUrl: 'https://iding.tw/store/bc5da36d',
+      },
+      {
+        id: 'tugu-tea-taichung',
+        name: 'TUGU 荼谷 台中店',
+        category: 'drinks',
+        tags: ['手搖杯', 'IG打卡', '質感茶飲'],
+        emoji: '🍃',
+        rating: 4.3,
+        reviewCount: 184,
+        address: '台中市西區長春街28號',
+        hoursText: '每日 11:00–21:00',
+        schedule: { 0: [[660, 1260]], 1: [[660, 1260]], 2: [[660, 1260]], 3: [[660, 1260]], 4: [[660, 1260]], 5: [[660, 1260]], 6: [[660, 1260]] },
+        signature: '清新茶香與質感包裝，西區散步時順手來一杯',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=TUGU%E8%8D%BC%E8%B0%B7%20%E5%8F%B0%E4%B8%AD%E5%BA%97',
+        articleTitle: '西區質感手搖｜TUGU 荼谷茶飲特色',
+        articleUrl: 'https://travel.taichung.gov.tw/',
+      },
+      {
+        id: 'decheng-xueshi-plan',
+        name: '得正 #北區學士計劃',
+        category: 'drinks',
+        tags: ['手搖杯', '茶飲特調', '外送點餐'],
+        emoji: '🍵',
+        rating: 4.1,
+        reviewCount: 398,
+        address: '台中市北區梅亭街262號',
+        hoursText: '週一至三、五 09:30–22:00、週四 09:00–22:00、週末 10:00–22:00',
+        schedule: { 1: [[570, 1320]], 2: [[570, 1320]], 3: [[570, 1320]], 4: [[540, 1320]], 5: [[570, 1320]], 6: [[600, 1320]], 0: [[600, 1320]] },
+        signature: '早鳥時段就能買到的焙茶與奶茶系列，適合上午行程',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%BE%97%E6%AD%A3%23%E5%8C%97%E5%8D%80%E5%AD%B8%E5%A3%AB%E8%A8%88%E5%8A%83',
+        articleTitle: '得正茶飲推薦｜焙茶與鮮奶系列搭配',
+        articleUrl: 'https://order.nidin.shop/menu/17576',
+      },
+      {
+        id: 'day-handmade-tea',
+        name: 'DAY 手作茶堂',
+        category: 'drinks',
+        tags: ['手搖杯', '手作茶飲', '現萃茶'],
+        emoji: '🧋',
+        rating: 4.7,
+        reviewCount: 69,
+        address: '台中市東區十甲路348號',
+        hoursText: '每日 09:30–22:30',
+        schedule: { 0: [[570, 1350]], 1: [[570, 1350]], 2: [[570, 1350]], 3: [[570, 1350]], 4: [[570, 1350]], 5: [[570, 1350]], 6: [[570, 1350]] },
+        signature: '高分好評手作茶飲小店，東區散步或搭車前的清涼選擇',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=DAY%E6%89%8B%E4%BD%9C%E8%8C%B6%E5%A0%82%20%E5%8F%B0%E4%B8%AD',
+        articleTitle: '東區手作茶飲｜DAY 手作茶堂飲品推薦',
+        articleUrl: 'https://m.facebook.com/profile.php?id=924690080913837&ref=content_filter',
+      },
+
+      // 新增在地夜市攤販與車站周邊餐廳（本次新增 20 間）
+      {
+        id: 'qq-sweet-potato-balls-zhonghua',
+        name: 'QQ地瓜球（中華路夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '台中必吃', '現炸點心'],
+        emoji: '🍠',
+        rating: 4.4,
+        reviewCount: 129,
+        address: '台中市中區中華路夜市一帶',
+        hoursText: '週一、二、四至日 17:10–01:30（週三公休）',
+        schedule: { 0: [[1030, 1440]], 1: [[1030, 1440]], 2: [[1030, 1440]], 3: [], 4: [[1030, 1440]], 5: [[1030, 1440]], 6: [[1030, 1440]] },
+        signature: '外酥內Q、越嚼越香的地瓜球，邊逛夜市邊吃最剛好',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=QQ%E5%9C%B0%E7%93%9C%E7%90%83%EF%BC%88%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%9C%E5%B8%82%E4%B8%80%E5%B8%B6',
+        articleTitle: 'QQ地瓜球（中華路夜市）｜店家資訊',
+        articleUrl: 'https://www.facebook.com/QQ%E5%9C%B0%E7%93%9C%E7%90%83-1727761770774411/',
+      },
+      {
+        id: 'zhonghua-road-big-noodles',
+        name: '中華路大麵焿',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '台中必吃', '台式麵食'],
+        emoji: '🍜',
+        rating: 4.0,
+        reviewCount: 656,
+        address: '台中市中區中華路一段217號',
+        hoursText: '週一、二、五至日 11:30–02:00（週三、四公休）',
+        schedule: { 0: [[690, 1560]], 1: [[690, 1560]], 2: [], 3: [], 4: [], 5: [[690, 1560]], 6: [[690, 1560]] },
+        signature: '濃稠滑順的大麵焿，想吃一碗熱呼呼的台式古早味就來這',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%A7%E9%BA%B5%E7%84%BF%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E4%B8%AD%E8%8F%AF%E8%B7%AF%E4%B8%80%E6%AE%B5217%E8%99%9F',
+        articleTitle: '中華路大麵焿｜店家資訊',
+        articleUrl: 'https://www.facebook.com/pages/%E4%B8%AD%E8%8F%AF%E8%B7%AF%E5%A4%A7%E9%BA%B5%E7%BE%B9/188080454544569',
+      },
+      {
+        id: 'lin-family-squid-zhonghua',
+        name: '林家鮮甜魷魚＆鹹酥雞（中華路）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhonghua',
+        tags: ['夜市＆宵夜', '炸物', '人氣小吃'],
+        emoji: '🦑',
+        rating: 4.8,
+        reviewCount: 2457,
+        address: '台中市中區中華路一段99號',
+        hoursText: '週一至五 15:30–01:00、週末 14:00–01:00',
+        schedule: { 0: [[930, 1500]], 1: [[930, 1500]], 2: [[930, 1500]], 3: [[930, 1500]], 4: [[930, 1500]], 5: [[840, 1500]], 6: [[840, 1500]] },
+        signature: '魷魚鮮甜、鹹酥雞香酥涮嘴，炸物控逛中華路必收',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%9E%97%E5%AE%B6%E9%AE%AE%E7%94%9C%E9%AD%B7%E9%AD%9A%EF%BC%86%E9%B9%B9%E9%85%A5%E9%9B%9E%EF%BC%88%E4%B8%AD%E8%8F%AF%E8%B7%AF%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E4%B8%AD%E8%8F%AF%E8%B7%AF%E4%B8%80%E6%AE%B599%E8%99%9F',
+      },
+      {
+        id: 'devil-chicken-hanxi',
+        name: '惡魔雞排（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '炸物', '人氣排隊美食'],
+        emoji: '🍗',
+        rating: 4.9,
+        reviewCount: 719,
+        address: '台中市東區旱溪東路一段（旱溪夜市內）',
+        hoursText: '週二、四至六 17:00–23:30',
+        schedule: { 0: [], 1: [[1020, 1410]], 2: [], 3: [[1020, 1410]], 4: [[1020, 1410]], 5: [[1020, 1410]], 6: [] },
+        signature: '厚切雞排外皮酥脆、肉汁感十足，炸物派的夜市滿足感',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%83%A1%E9%AD%94%E9%9B%9E%E6%8E%92%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%E5%85%A7%EF%BC%89',
+        articleTitle: '惡魔雞排（旱溪夜市）｜店家資訊',
+        articleUrl: 'https://www.devil-df.com.tw/',
+      },
+      {
+        id: 'jiang-grilled-squid-hanxi',
+        name: '姜日式燒烤魷魚（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '燒烤', '海鮮小吃'],
+        emoji: '🦑',
+        rating: 4.4,
+        reviewCount: 18,
+        address: '台中市東區旱溪東路一段（旱溪夜市內）',
+        hoursText: '週二、四至六 17:00–01:00',
+        schedule: { 0: [], 1: [[1020, 1500]], 2: [], 3: [[1020, 1500]], 4: [[1020, 1500]], 5: [[1020, 1500]], 6: [] },
+        signature: '日式炭烤香氣包住彈牙魷魚，喜歡海味與燒烤別錯過',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A7%9C%E6%97%A5%E5%BC%8F%E7%87%92%E7%83%A4%E9%AD%B7%E9%AD%9A%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%E5%85%A7%EF%BC%89',
+      },
+      {
+        id: 'ashange-fried-cake-hanxi',
+        name: '阿山哥炸粿（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '現炸小吃', '銅板美食'],
+        emoji: '🥟',
+        rating: 4.7,
+        reviewCount: 19,
+        address: '台中市東區旱溪東路一段（旱溪夜市內）',
+        hoursText: '週二至六 16:30–23:30（週日、一公休）',
+        schedule: { 0: [], 1: [], 2: [[990, 1410]], 3: [[990, 1410]], 4: [[990, 1410]], 5: [[990, 1410]], 6: [[990, 1410]] },
+        signature: '現炸炸粿外層金黃酥香，適合夜市散步時來份熱騰騰點心',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E5%B1%B1%E5%93%A5%E7%82%B8%E7%B2%BF%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%E5%85%A7%EF%BC%89',
+      },
+      {
+        id: 'xiangxiang-sweet-potato-hanxi',
+        name: '香香地瓜球（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '甜點', '現炸點心'],
+        emoji: '🍡',
+        rating: 4.9,
+        reviewCount: 55,
+        address: '台中市東區旱溪東路一段（旱溪夜市內）',
+        hoursText: '週二、四至六 18:00–23:00',
+        schedule: { 0: [], 1: [[1080, 1380]], 2: [], 3: [[1080, 1380]], 4: [[1080, 1380]], 5: [[1080, 1380]], 6: [] },
+        signature: '外酥內Q的療癒系地瓜球，甜甜一袋讓夜市散步更有趣',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E9%A6%99%E5%9C%B0%E7%93%9C%E7%90%83%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%E5%85%A7%EF%BC%89',
+      },
+      {
+        id: 'cheesedo-hanxi',
+        name: '起司多 CheeseDo（旱溪夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'hanxi',
+        tags: ['夜市＆宵夜', '起司料理', '特色小吃'],
+        emoji: '🧀',
+        rating: 4.2,
+        reviewCount: 47,
+        address: '台中市東區旱溪東路一段與振興路口（旱溪夜市內）',
+        hoursText: '週二、四至六 18:00–00:00',
+        schedule: { 0: [], 1: [[1080, 1440]], 2: [], 3: [[1080, 1440]], 4: [[1080, 1440]], 5: [[1080, 1440]], 6: [] },
+        signature: '濃郁起司控的夜市小確幸，趁熱享用最能感受牽絲魅力',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%B5%B7%E5%8F%B8%E5%A4%9A%20CheeseDo%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%E8%88%87%E6%8C%AF%E8%88%88%E8%B7%AF%E5%8F%A3%EF%BC%88%E6%97%B1%E6%BA%AA%E5%A4%9C%E5%B8%82%E5%85%A7%EF%BC%89',
+        articleTitle: '起司多 CheeseDo（旱溪夜市）｜店家資訊',
+        articleUrl: 'https://www.facebook.com/CheeseDo',
+      },
+      {
+        id: 'suwenren-duck-zhongxiao',
+        name: '酥文人東山鴨頭（忠孝夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '滷味', '經典夜市小吃'],
+        emoji: '🦆',
+        rating: 4.5,
+        reviewCount: 587,
+        address: '台中市南區合作街47號（忠孝夜市）',
+        hoursText: '週一至六 16:30–23:30（週日公休）',
+        schedule: { 0: [], 1: [[990, 1410]], 2: [[990, 1410]], 3: [[990, 1410]], 4: [[990, 1410]], 5: [[990, 1410]], 6: [[990, 1410]] },
+        signature: '醬香入味的東山鴨頭，越嚼越香，是夜市追劇零嘴首選',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%85%A5%E6%96%87%E4%BA%BA%E6%9D%B1%E5%B1%B1%E9%B4%A8%E9%A0%AD%EF%BC%88%E5%BF%A0%E5%AD%9D%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%90%88%E4%BD%9C%E8%A1%9747%E8%99%9F%EF%BC%88%E5%BF%A0%E5%AD%9D%E5%A4%9C%E5%B8%82%EF%BC%89',
+        articleTitle: '酥文人東山鴨頭（忠孝夜市）｜店家資訊',
+        articleUrl: 'https://lin.ee/2zy2zVa',
+      },
+      {
+        id: 'taiho-chill-zhongxiao',
+        name: '泰厚CHILL 泰式奶茶（忠孝夜市）',
+        category: 'nightmarket',
+        nightMarketGroup: 'zhongxiao',
+        tags: ['夜市＆宵夜', '手搖飲', '泰式奶茶'],
+        emoji: '🧋',
+        rating: 4.9,
+        reviewCount: 223,
+        address: '台中市南區忠孝路198號之1',
+        hoursText: '每日約 17:00–23:00（實際依店家公告）',
+        schedule: { 0: [[1020, 1380]], 1: [[1020, 1380]], 2: [[1020, 1380]], 3: [[1020, 1380]], 4: [[1020, 1380]], 5: [[1020, 1380]], 6: [[1020, 1380]] },
+        signature: '泰式茶香濃厚、色澤鮮明，逛忠孝夜市記得留一杯給自己',
+        isNightMarketOrStreet: true,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%B3%B0%E5%8E%9ACHILL%20%E6%B3%B0%E5%BC%8F%E5%A5%B6%E8%8C%B6%EF%BC%88%E5%BF%A0%E5%AD%9D%E5%A4%9C%E5%B8%82%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%BF%A0%E5%AD%9D%E8%B7%AF198%E8%99%9F%E4%B9%8B1',
+        articleTitle: '泰厚CHILL 泰式奶茶（忠孝夜市）｜店家資訊',
+        articleUrl: 'https://taihochill.com/',
+      },
+      {
+        id: 'arashi-braised-pork-second-market',
+        name: '嵐肉燥專賣店（第二市場）',
+        category: 'musteat',
+        tags: ['台中必吃', '第二市場', '古早味飯食'],
+        emoji: '🍚',
+        rating: 4.2,
+        reviewCount: 2286,
+        address: '台中市中區三民路二段87號第二市場內36、37號',
+        hoursText: '週二至日 09:30–15:00（週一公休）',
+        schedule: { 0: [[570, 900]], 1: [], 2: [[570, 900]], 3: [[570, 900]], 4: [[570, 900]], 5: [[570, 900]], 6: [[570, 900]] },
+        signature: '瘦肉派肉燥飯搭配招牌梅花肉，想吃市場經典台味就選它',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B5%90%E8%82%89%E7%87%A5%E5%B0%88%E8%B3%A3%E5%BA%97%EF%BC%88%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B587%E8%99%9F%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%E5%85%A736%E3%80%8137%E8%99%9F',
+        articleTitle: '嵐肉燥專賣店（第二市場）｜店家資訊',
+        articleUrl: 'https://www.arashi.tw/',
+      },
+      {
+        id: 'shanhe-luroufan-second-market',
+        name: '山河魯肉飯（第二市場）',
+        category: 'musteat',
+        tags: ['台中必吃', '第二市場', '傳統早餐'],
+        emoji: '🥢',
+        rating: 4.3,
+        reviewCount: 74,
+        address: '台中市中區第二市場內',
+        hoursText: '週一、二、四至日 05:30–15:00（週三公休）',
+        schedule: { 0: [[330, 900]], 1: [[330, 900]], 2: [[330, 900]], 3: [], 4: [[330, 900]], 5: [[330, 900]], 6: [[330, 900]] },
+        signature: '清晨就飄香的市場魯肉飯，搭配小菜就是樸實飽足的一餐',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%B2%B3%E9%AD%AF%E8%82%89%E9%A3%AF%EF%BC%88%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%E5%85%A7',
+        articleTitle: '山河魯肉飯（第二市場）｜店家資訊',
+        articleUrl: 'https://www.facebook.com/strong.2015.morn.and.morn/',
+      },
+      {
+        id: 'sandaifuzhou-noodles-second-market',
+        name: '阿棋三代福州意麵（第二市場）',
+        category: 'musteat',
+        tags: ['台中必吃', '第二市場', '傳統麵食'],
+        emoji: '🍜',
+        rating: 4.0,
+        reviewCount: 26,
+        address: '台中市中區三民路二段7號第二市場內',
+        hoursText: '週一、二、五至日 10:30–17:00（週三、四公休）',
+        schedule: { 0: [[630, 1020]], 1: [[630, 1020]], 2: [], 3: [], 4: [], 5: [[630, 1020]], 6: [[630, 1020]] },
+        signature: '福州意麵配魚丸湯，簡單吃出第二市場熟悉的老派滋味',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E6%A3%8B%E4%B8%89%E4%BB%A3%E7%A6%8F%E5%B7%9E%E6%84%8F%E9%BA%B5%EF%BC%88%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B57%E8%99%9F%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%E5%85%A7',
+        articleTitle: '阿棋三代福州意麵（第二市場）｜店家資訊',
+        articleUrl: 'https://www.tripadvisor.com/Restaurant_Review-g13792757-d8762970-Reviews-Sandai_Fuzhou_Yimian-Taichung_Central_District.html?m=69767',
+      },
+      {
+        id: 'tiantian-buns-second-market',
+        name: '天天饅頭',
+        category: 'musteat',
+        tags: ['台中必吃', '第二市場周邊', '古早味甜點'],
+        emoji: '🍩',
+        rating: 4.5,
+        reviewCount: 42,
+        address: '台中市中區臺灣大道一段336巷',
+        hoursText: '週二至日 09:00–18:00（週一公休）',
+        schedule: { 0: [[540, 1080]], 1: [], 2: [[540, 1080]], 3: [[540, 1080]], 4: [[540, 1080]], 5: [[540, 1080]], 6: [[540, 1080]] },
+        signature: '一口大小的現炸紅豆小饅頭，外酥內軟、趁熱吃最迷人',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E5%A4%A9%E9%A5%85%E9%A0%AD%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E8%87%BA%E7%81%A3%E5%A4%A7%E9%81%93%E4%B8%80%E6%AE%B5336%E5%B7%B7',
+        articleTitle: '天天饅頭｜店家資訊',
+        articleUrl: 'https://www.facebook.com/DDMT1949/',
+      },
+      {
+        id: 'little-sushi-second-market',
+        name: '小鮨事日式料理店（第二市場旁）',
+        category: 'musteat',
+        tags: ['台中必吃', '日式料理', '海鮮丼飯'],
+        emoji: '🍣',
+        rating: 4.8,
+        reviewCount: 970,
+        address: '台中市中區臺灣大道一段320號',
+        hoursText: '每日 11:30–14:30、16:30–20:30',
+        schedule: { 0: [[690, 870], [990, 1230]], 1: [[690, 870], [990, 1230]], 2: [[690, 870], [990, 1230]], 3: [[690, 870], [990, 1230]], 4: [[690, 870], [990, 1230]], 5: [[690, 870], [990, 1230]], 6: [[690, 870], [990, 1230]] },
+        signature: '日式手作料理與海味丼飯，想從市場小吃換換口味很適合',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E9%AE%A8%E4%BA%8B%E6%97%A5%E5%BC%8F%E6%96%99%E7%90%86%E5%BA%97%EF%BC%88%E7%AC%AC%E4%BA%8C%E5%B8%82%E5%A0%B4%E6%97%81%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E8%87%BA%E7%81%A3%E5%A4%A7%E9%81%93%E4%B8%80%E6%AE%B5320%E8%99%9F',
+        articleTitle: '小鮨事日式料理店（第二市場旁）｜店家資訊',
+        articleUrl: 'https://www.facebook.com/unagi20240101?mibextid=LQQJ4d',
+      },
+      {
+        id: 'mori-yakiniku-station-south',
+        name: '森森燒肉（台中站前秀泰店）',
+        category: 'musteat',
+        tags: ['台中必吃', '燒肉', '聚餐餐廳'],
+        emoji: '🥩',
+        rating: 4.9,
+        reviewCount: 18368,
+        address: '台中市東區南京路66號S2館1樓',
+        hoursText: '每日 11:00–22:00',
+        schedule: { 0: [[660, 1320]], 1: [[660, 1320]], 2: [[660, 1320]], 3: [[660, 1320]], 4: [[660, 1320]], 5: [[660, 1320]], 6: [[660, 1320]] },
+        signature: '肉控聚餐好選擇，豐富燒肉品項讓人從開胃一路吃到滿足',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%A3%AE%E6%A3%AE%E7%87%92%E8%82%89%EF%BC%88%E5%8F%B0%E4%B8%AD%E7%AB%99%E5%89%8D%E7%A7%80%E6%B3%B0%E5%BA%97%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E5%8D%97%E4%BA%AC%E8%B7%AF66%E8%99%9FS2%E9%A4%A81%E6%A8%93',
+        articleTitle: '森森燒肉（台中站前秀泰店）｜店家資訊',
+        articleUrl: 'https://mori.pse.is/M09daily',
+      },
+      {
+        id: 'wu-mookata-zhongxiao',
+        name: 'Wu Mookata 泰式燒烤（忠孝夜市周邊）',
+        category: 'musteat',
+        tags: ['台中必吃', '泰式料理', '聚餐餐廳'],
+        emoji: '🔥',
+        rating: 4.6,
+        reviewCount: 3663,
+        address: '台中市南區合作街17巷2號',
+        hoursText: '每日 11:00–00:00',
+        schedule: { 0: [[660, 1440]], 1: [[660, 1440]], 2: [[660, 1440]], 3: [[660, 1440]], 4: [[660, 1440]], 5: [[660, 1440]], 6: [[660, 1440]] },
+        signature: '泰式烤肉與鍋物一次滿足，適合想吃重口味、多人分享的旅客',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%90%B3%E6%B0%8F%E6%B3%B0%E5%BC%8F%E7%87%92%E7%83%A4%EF%BC%88%E5%BF%A0%E5%AD%9D%E5%A4%9C%E5%B8%82%E5%91%A8%E9%82%8A%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%90%88%E4%BD%9C%E8%A1%9717%E5%B7%B72%E8%99%9F',
+        articleTitle: '吳氏泰式燒烤（忠孝夜市周邊）｜店家資訊',
+        articleUrl: 'https://www.wumookata.com/',
+      },
+      {
+        id: 'old-mushroom-pork-soup-fuxing',
+        name: '傳台中正老牌香菇肉羹（復興店）',
+        category: 'musteat',
+        tags: ['台中必吃', '古早味小吃', '肉羹飯麵'],
+        emoji: '🍲',
+        rating: 4.1,
+        reviewCount: 1126,
+        address: '台中市東區復興路四段79號',
+        hoursText: '週二至五 11:00–16:00、週末 11:00–17:00（週一公休；公休日可能調整）',
+        schedule: { 0: [[660, 1020]], 1: [], 2: [[660, 960]], 3: [[660, 960]], 4: [[660, 960]], 5: [[660, 960]], 6: [[660, 1020]] },
+        signature: '香菇肉羹湯頭濃郁順口，配飯或麵都是熟悉的台式老味道',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%82%B3%E5%8F%B0%E4%B8%AD%E6%AD%A3%E8%80%81%E7%89%8C%E9%A6%99%E8%8F%87%E8%82%89%E7%BE%B9%EF%BC%88%E5%BE%A9%E8%88%88%E5%BA%97%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF%E5%9B%9B%E6%AE%B579%E8%99%9F',
+      },
+      {
+        id: 'hanasukiya-main-station',
+        name: '花之屋日式料理（大勇街）',
+        category: 'musteat',
+        tags: ['台中必吃', '日式料理', '家庭聚餐'],
+        emoji: '🍱',
+        rating: 4.5,
+        reviewCount: 2655,
+        address: '台中市東區大勇街30號',
+        hoursText: '每日 11:30–21:00',
+        schedule: { 0: [[690, 1260]], 1: [[690, 1260]], 2: [[690, 1260]], 3: [[690, 1260]], 4: [[690, 1260]], 5: [[690, 1260]], 6: [[690, 1260]] },
+        signature: '日式定食與多樣料理選擇，適合想坐下來好好吃一餐的旅客',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%8A%B1%E4%B9%8B%E5%B1%8B%E6%97%A5%E5%BC%8F%E6%96%99%E7%90%86%EF%BC%88%E5%A4%A7%E5%8B%87%E8%A1%97%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E5%A4%A7%E5%8B%87%E8%A1%9730%E8%99%9F',
+        articleTitle: '花之屋日式料理（大勇街）｜店家資訊',
+        articleUrl: 'http://www.facebook.com/myflowerhome/',
+      },
+      {
+        id: 'pengfahao-squid-rice-noodles',
+        name: '澎發號 雞湯小卷米粉（復興店）',
+        category: 'musteat',
+        tags: ['台中必吃', '海鮮料理', '湯麵'],
+        emoji: '🦑',
+        rating: 4.5,
+        reviewCount: 507,
+        address: '台中市東區復興路四段107號',
+        hoursText: '週一、二、四至日 11:30–14:00、16:30–19:30（週三公休）',
+        schedule: { 0: [[690, 840], [990, 1170]], 1: [[690, 840], [990, 1170]], 2: [], 3: [[690, 840], [990, 1170]], 4: [[690, 840], [990, 1170]], 5: [[690, 840], [990, 1170]], 6: [[690, 840], [1020, 1170]] },
+        signature: '鮮甜雞湯搭配Q彈小卷米粉，想喝碗暖心海味湯品就來這',
+        isNightMarketOrStreet: false,
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E6%BE%8E%E7%99%BC%E8%99%9F%20%E9%9B%9E%E6%B9%AF%E5%B0%8F%E5%8D%B7%E7%B1%B3%E7%B2%89%EF%BC%88%E5%BE%A9%E8%88%88%E5%BA%97%EF%BC%89%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF%E5%9B%9B%E6%AE%B5107%E8%99%9F',
+      }
+    ];
+
+    const CATEGORY_TABS = [
+      { id: 'all', label: '✨ 全部美食', desc: '瀏覽所有精選餐廳、必吃小吃、伴手禮、手搖杯、必逛景點與夜市攤位' },
+      { id: 'musteat', label: '😋 台中必吃', desc: '聚餐正餐、經典老店與人氣鍋物拉麵一次看' },
+      { id: 'souvenir', label: '🎁 伴手禮＆必逛', desc: '太陽餅、糕餅禮盒、文創聚落與熱門逛街商圈' },
+      { id: 'drinks', label: '🥤 手搖杯', desc: '站前與周邊人氣手搖飲、鮮奶茶、高山茶與奶蓋飲品' },
+      { id: 'nightmarket', label: '🌙 夜市＆宵夜', desc: '忠孝路夜市、中華路夜市與晚間熱鬧攤位' },
+    ];
+
+    // =========================================================================
+    // 2. 狀態管理與收藏功能（含取消收藏）
+    // =========================================================================
+    const FAV_STORAGE_KEY = 'tano_taichung_station_favs_v1';
+    let favoriteIds = [];
+    let activeCategory = 'all';
+    let activeNightMarketGroup = 'all';
+    let searchQuery = '';
+    let sortBy = 'default';
+    let rankingMode = 'popular';
+    let currentRandomItem = null;
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        favoriteIds = Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        favoriteIds = [];
+      }
+      updateFavoriteBadge();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoriteIds));
+      } catch (err) {
+        // 忽略無痕模式或儲存限制例外
+      }
+      updateFavoriteBadge();
+    }
+
+    function isFavorite(id) {
+      return favoriteIds.includes(id);
+    }
+
+    function toggleFavorite(id) {
+      if (!id) return;
+      if (isFavorite(id)) {
+        favoriteIds = favoriteIds.filter((item) => item !== id);
+      } else {
+        favoriteIds.push(id);
+      }
+      saveFavorites();
+      renderRanking();
+      renderRestaurants();
+      if (!document.getElementById('favoritesModal').classList.contains('hidden')) {
+        renderFavoritesModal();
+      }
+    }
+
+    function updateFavoriteBadge() {
+      const badge = document.getElementById('favBadgeCount');
+      if (badge) {
+        badge.textContent = String(favoriteIds.length);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 3. 即時營業狀態計算
+    // =========================================================================
+    function getOpenStatus(item) {
+      try {
+        const now = new Date();
+        const day = now.getDay();
+        const minutesNow = now.getHours() * 60 + now.getMinutes();
+        const todayRanges = item.schedule && item.schedule[day];
+        const previousDay = (day + 6) % 7;
+        const previousRanges = item.schedule && item.schedule[previousDay];
+        const isOpenAfterMidnight = Array.isArray(previousRanges) && previousRanges.some(([start, end]) => end > 1440 && minutesNow < end - 1440);
+
+        if ((!Array.isArray(todayRanges) || todayRanges.length === 0) && !isOpenAfterMidnight) {
+          return {
+            isOpen: false,
+            label: '今日公休',
+            badgeClass: 'bg-stone-100 text-stone-600 border-stone-200',
+          };
+        }
+
+        for (const [start, end] of (Array.isArray(todayRanges) ? todayRanges : [])) {
+          if (minutesNow >= start && minutesNow < end) {
+            if (end - minutesNow <= 45) {
+              return {
+                isOpen: true,
+                label: '即將打烊',
+                badgeClass: 'bg-amber-50 text-amber-700 border-amber-300',
+              };
+            }
+            return {
+              isOpen: true,
+              label: '營業中',
+              badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300',
+            };
+          }
+        }
+
+        if (isOpenAfterMidnight) {
+          const previousEnd = Math.max(...previousRanges.filter(([, end]) => end > 1440 && minutesNow < end - 1440).map(([, end]) => end - 1440));
+          return {
+            isOpen: true,
+            label: previousEnd - minutesNow <= 45 ? '即將打烊' : '營業中',
+            badgeClass: previousEnd - minutesNow <= 45 ? 'bg-amber-50 text-amber-700 border-amber-300' : 'bg-emerald-50 text-emerald-700 border-emerald-300',
+          };
+        }
+
+        return {
+          isOpen: false,
+          label: '非營業時間',
+          badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+        };
+      } catch (e) {
+        return {
+          isOpen: false,
+          label: '依店家公告',
+          badgeClass: 'bg-tano-warm text-tano-wood border-tano-softBorder',
+        };
+      }
+    }
+
+    // =========================================================================
+    // 4. 排行榜渲染（可切換分頁：綜合口碑榜 / 夜市人氣榜 / 伴手禮＆打卡榜）
+    // =========================================================================
+    function computeScore(item) {
+      const logReviews = Math.log10(Math.max(item.reviewCount, 10));
+      return item.rating * 1.15 + logReviews * 0.45;
+    }
+
+    function setRankingTabState() {
+      const btnPopular = document.getElementById('rankTabPopular');
+      const btnStreet = document.getElementById('rankTabStreet');
+      const btnSouvenir = document.getElementById('rankTabSouvenir');
+      const subtitle = document.getElementById('rankingSubtitle');
+      if (!btnPopular || !btnStreet || !btnSouvenir) return;
+
+      const inactiveClass = 'px-3 py-2 rounded-xl text-xs font-bold text-tano-wood hover:bg-tano-warm cursor-pointer transition-all whitespace-nowrap shrink-0';
+      btnPopular.className = inactiveClass;
+      btnStreet.className = inactiveClass;
+      btnSouvenir.className = inactiveClass;
+      btnPopular.setAttribute('aria-selected', 'false');
+      btnStreet.setAttribute('aria-selected', 'false');
+      btnSouvenir.setAttribute('aria-selected', 'false');
+
+      if (rankingMode === 'street') {
+        btnStreet.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-tano-coral text-white shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0';
+        btnStreet.setAttribute('aria-selected', 'true');
+        if (subtitle) subtitle.textContent = '精選忠孝路夜市、中華路夜市與旱溪夜市人氣攤位，宵夜與銅板美食一次看！';
+      } else if (rankingMode === 'souvenir') {
+        btnSouvenir.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-tano-mint text-white shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0';
+        btnSouvenir.setAttribute('aria-selected', 'true');
+        if (subtitle) subtitle.textContent = '外地觀光客最愛買的伴手禮、太陽餅與必逛打卡景點口碑榜！';
+      } else {
+        btnPopular.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-tano-amber text-white shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0';
+        btnPopular.setAttribute('aria-selected', 'true');
+        if (subtitle) subtitle.textContent = '綜合評分表現與大量旅客/在地食客評論熱度排序，第一次來台中不知道從哪吃可以先看這榜！';
+      }
+    }
+
+    function renderRanking() {
+      const grid = document.getElementById('rankingGrid');
+      if (!grid) return;
+
+      setRankingTabState();
+
+      let pool = RESTAURANTS;
+      if (rankingMode === 'street') {
+        pool = RESTAURANTS.filter((r) => r.isNightMarketOrStreet || r.category === 'nightmarket' || r.category === 'streetfood');
+      } else if (rankingMode === 'souvenir') {
+        pool = RESTAURANTS.filter((r) => r.category === 'souvenir' || r.tags.includes('伴手禮') || r.tags.includes('台中必逛'));
+      }
+
+      const top5 = [...pool]
+        .sort((a, b) => computeScore(b) - computeScore(a))
+        .slice(0, 5);
+
+      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+
+      grid.innerHTML = top5.map((item, idx) => {
+        const fav = isFavorite(item.id);
+        const status = getOpenStatus(item);
+        return `
+          <div class="bg-white rounded-2xl border-2 border-tano-softBorder p-3.5 flex flex-col justify-between hover:-translate-y-0.5 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="text-sm sm:text-base font-black text-tano-wood">${medals[idx]} 第 ${idx + 1} 名</span>
+                <button
+                  type="button"
+                  data-fav-id="${escapeHtml(item.id)}"
+                  class="fav-toggle-btn text-xs font-bold px-2 py-0.5 rounded-full border cursor-pointer transition-colors ${
+                    fav
+                      ? 'bg-tano-amber/20 text-tano-amberDark border-tano-amber/40'
+                      : 'bg-tano-cream text-tano-woodLight border-tano-softBorder hover:text-tano-wood'
+                  }"
+                  title="${fav ? '取消收藏' : '加入收藏'}"
+                >
+                  ${fav ? '💛 已收藏' : '🤍 收藏'}
+                </button>
+              </div>
+              <div class="mb-2">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full border ${status.badgeClass}">${escapeHtml(status.label)}</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-2xl leading-none mt-0.5 shrink-0">${item.emoji}</span>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-sm text-tano-wood line-clamp-1">${escapeHtml(item.name)}</h3>
+                  <p class="text-[11px] text-tano-woodLight line-clamp-1 mt-0.5">${escapeHtml(item.signature)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-tano-softBorder flex items-center justify-between text-[11px]">
+              <span class="font-black text-amber-600">⭐ ${item.rating.toFixed(1)} (${item.reviewCount.toLocaleString()}則)</span>
+              <a href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 hover:underline">
+                地圖 →
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      bindFavoriteButtons(grid);
+    }
+
+    // =========================================================================
+    // 5. 分類分頁與卡片渲染
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      const indicator = document.getElementById('activeTabIndicator');
+      const helperDesc = document.getElementById('tabHelperDesc');
+      if (!container) return;
+
+      const currentTabObj = CATEGORY_TABS.find((t) => t.id === activeCategory) || CATEGORY_TABS[0];
+      if (indicator) indicator.textContent = `目前分頁：${currentTabObj.label}`;
+      if (helperDesc) helperDesc.textContent = currentTabObj.desc;
+
+      container.innerHTML = CATEGORY_TABS.map((tab) => {
+        const isActive = tab.id === activeCategory;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive ? 'true' : 'false'}"
+            data-cat-id="${escapeHtml(tab.id)}"
+            class="cat-tab-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all border-2 ${
+              isActive
+                ? 'bg-tano-amber text-white border-tano-amber shadow-sm'
+                : 'bg-tano-cream text-tano-wood border-tano-softBorder hover:bg-tano-warm'
+            }"
+          >
+            ${escapeHtml(tab.label)}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat-id') || 'all';
+          if (activeCategory !== 'nightmarket' && activeCategory !== 'streetfood' && activeCategory !== 'all') {
+            activeNightMarketGroup = 'all';
+          }
+          renderCategoryTabs();
+          syncNightMarketSubTabs();
+          renderRestaurants();
+        });
+      });
+    }
+
+    function syncNightMarketSubTabs() {
+      const buttons = document.querySelectorAll('.nm-subtab-btn');
+      buttons.forEach((btn) => {
+        const group = btn.getAttribute('data-nm-filter') || 'all';
+        const isActive = group === activeNightMarketGroup;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-tano-coral text-white shadow-sm cursor-pointer whitespace-nowrap shrink-0 transition-all'
+          : 'nm-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-tano-wood border border-tano-softBorder hover:bg-tano-warm cursor-pointer whitespace-nowrap shrink-0 transition-all';
+      });
+    }
+
+    function matchesFilter(item) {
+      const q = searchQuery.trim().toLowerCase();
+      const catMatch =
+        activeCategory === 'all' ||
+        item.category === activeCategory ||
+        (Array.isArray(item.tags) && item.tags.some((t) => {
+          if (activeCategory === 'musteat') return t === '台中必吃';
+          if (activeCategory === 'souvenir') return t === '伴手禮' || t === '台中必逛';
+          if (activeCategory === 'drinks') return t === '手搖杯';
+          if (activeCategory === 'nightmarket') return t === '夜市＆宵夜';
+          if (activeCategory === 'streetfood') return t === '路邊小吃攤';
+          return false;
+        }));
+
+      if (!catMatch) return false;
+
+      if (item.isNightMarketOrStreet && activeNightMarketGroup !== 'all') {
+        const itemGroup = item.nightMarketGroup || 'other_street';
+        if (itemGroup !== activeNightMarketGroup) return false;
+      }
+
+      if (!q) return true;
+
+      const haystack = [
+        item.name,
+        item.address,
+        item.signature,
+        item.hoursText,
+        ...(item.tags || []),
+      ].join(' ').toLowerCase();
+
+      return haystack.includes(q);
+    }
+
+    function sortItems(items) {
+      const copy = [...items];
+      if (sortBy === 'rating') {
+        return copy.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+      }
+      if (sortBy === 'reviews') {
+        return copy.sort((a, b) => b.reviewCount - a.reviewCount);
+      }
+      if (sortBy === 'openNow') {
+        return copy.sort((a, b) => Number(getOpenStatus(b).isOpen) - Number(getOpenStatus(a).isOpen) || b.rating - a.rating);
+      }
+      return copy;
+    }
+
+    // 依店家簡介與分類標籤產生一句話推薦摘要；不以星等取代文字推薦。
+    function getRecommendationText(item) {
+      // 使用每間店家專屬的描述，避免多間店家共用制式推薦標籤
+      return item.signature || '值得安排一訪的特色店家';
+    }
+
+    function getRecommendationEmoji(text) {
+      if (/愛貓/.test(text)) return '🐱';
+      if (/伴手禮|送禮/.test(text)) return '🎁';
+      if (/拉麵/.test(text)) return '🍜';
+      if (/日式/.test(text)) return '🍱';
+      if (/韓式/.test(text)) return '🥘';
+      if (/小酌|聚餐/.test(text)) return '🍻';
+      if (/鍋物/.test(text)) return '🍲';
+      if (/甜點|冰品|咖啡/.test(text)) return '🍰';
+      if (/手搖飲|解渴/.test(text)) return '🧋';
+      if (/小吃|古早味|在地/.test(text)) return '😋';
+      if (/拍照|散步|打卡/.test(text)) return '📸';
+      if (/逛街|商場/.test(text)) return '🛍️';
+      if (/夜貓|夜間/.test(text)) return '🌙';
+      return '✨';
+    }
+
+    function createCardHtml(item) {
+      const fav = isFavorite(item.id);
+      const status = getOpenStatus(item);
+      const recommendationText = getRecommendationText(item);
+      const recommendationEmoji = getRecommendationEmoji(recommendationText);
+      const tagsHtml = (item.tags || []).slice(0, 3).map((tag) => (
+        `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-tano-warm text-tano-wood border border-tano-softBorder">${escapeHtml(tag)}</span>`
+      )).join('');
+
+      return `
+        <article class="bg-white rounded-3xl border-2 border-tano-softBorder p-4 sm:p-5 shadow-pop hover:shadow-popHover hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-11 h-11 rounded-2xl bg-tano-warm border border-tano-softBorder flex items-center justify-center text-2xl shrink-0">
+                  ${item.emoji}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display font-black text-base sm:text-lg text-tano-wood leading-snug truncate">
+                    ${escapeHtml(item.name)}
+                  </h3>
+                  <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                    <span class="text-[11px] font-black text-amber-600">⭐ ${item.rating.toFixed(1)} (${item.reviewCount.toLocaleString()}則)</span>
+                    <span class="text-[11px] font-black px-2 py-0.5 rounded-full border ${status.badgeClass}">${escapeHtml(status.label)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-fav-id="${escapeHtml(item.id)}"
+                class="fav-toggle-btn text-xs font-bold px-2.5 py-1 rounded-2xl border cursor-pointer shrink-0 transition-colors ${
+                  fav
+                    ? 'bg-tano-amber/20 text-tano-amberDark border-tano-amber/40'
+                    : 'bg-tano-cream text-tano-woodLight border-tano-softBorder hover:text-tano-wood'
+                }"
+              >
+                ${fav ? '💛 已收藏' : '🤍 收藏'}
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${tagsHtml}
+            </div>
+
+            <p class="text-xs sm:text-sm text-tano-ink/90 leading-relaxed mb-2.5">
+              ${escapeHtml(item.signature)}
+            </p>
+
+            <div class="text-xs text-tano-woodLight space-y-1 bg-tano-cream/80 rounded-2xl p-3 border border-tano-softBorder/70">
+              <p class="truncate"><strong class="text-tano-wood">📍 地址：</strong>${escapeHtml(item.address)}</p>
+              <p><strong class="text-tano-wood">🕒 時間：</strong>${escapeHtml(item.hoursText)}</p>
+            </div>
+          </div>
+
+          ${item.articleUrl ? `
+            <a
+              href="${escapeHtml(item.articleUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 flex items-center justify-between gap-2 bg-amber-50/90 hover:bg-tano-warm border border-tano-softBorder rounded-2xl px-3 py-2 text-xs font-bold text-tano-wood transition-colors group"
+              title="${escapeHtml(item.articleTitle || '閱讀美食推薦文章')}"
+            >
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="shrink-0">📖</span>
+                <span class="truncate">${escapeHtml(item.articleTitle || '閱讀美食推薦文章')}</span>
+              </span>
+              <span class="text-tano-amberDark shrink-0 group-hover:translate-x-0.5 transition-transform">看文章 →</span>
+            </a>
+          ` : ''}
+
+          <div class="mt-4 pt-3 border-t border-tano-softBorder flex items-end justify-between gap-2">
+            <div class="flex-1 min-w-0 pr-1 font-display font-black text-xs text-tano-wood leading-relaxed whitespace-normal break-words">
+              <span class="mr-1">${recommendationEmoji}</span>${escapeHtml(recommendationText)}
+            </div>
+            <a
+              href="${escapeHtml(item.mapUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-tano-mint text-white font-bold text-xs shadow-btnMint hover:brightness-105 transition-all"
+            >
+              <span>🗺️</span>
+              <span>查看地圖</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRestaurants() {
+      const restaurantGrid = document.getElementById('restaurantGrid');
+      const nightMarketGrid = document.getElementById('nightMarketGrid');
+      const dineInZone = document.getElementById('dineInZone');
+      const nightMarketZone = document.getElementById('nightMarketZone');
+      const dineInBadge = document.getElementById('dineInCountBadge');
+      const nightMarketBadge = document.getElementById('nightMarketCountBadge');
+      const counter = document.getElementById('resultCounter');
+      const emptyState = document.getElementById('emptyState');
+
+      if (!restaurantGrid || !nightMarketGrid || !counter || !emptyState) return;
+
+      const filtered = RESTAURANTS.filter(matchesFilter);
+      const sorted = sortItems(filtered);
+
+      const dineInItems = sorted.filter((r) => !r.isNightMarketOrStreet);
+      const nightMarketItems = sorted.filter((r) => r.isNightMarketOrStreet);
+
+      const hasActiveSearchOrCatFilter = Boolean(searchQuery.trim()) || activeCategory !== 'all';
+      const showNightMarketZone = nightMarketItems.length > 0 || (activeNightMarketGroup !== 'all' && hasActiveSearchOrCatFilter);
+
+      restaurantGrid.innerHTML = dineInItems.map(createCardHtml).join('');
+      nightMarketGrid.innerHTML = nightMarketItems.map(createCardHtml).join('');
+
+      if (dineInZone) dineInZone.classList.toggle('hidden', dineInItems.length === 0);
+      if (nightMarketZone) nightMarketZone.classList.toggle('hidden', !showNightMarketZone);
+      if (dineInBadge) dineInBadge.textContent = `${dineInItems.length} 間`;
+      if (nightMarketBadge) nightMarketBadge.textContent = `${nightMarketItems.length} 攤`;
+
+      bindFavoriteButtons(restaurantGrid);
+      bindFavoriteButtons(nightMarketGrid);
+
+      const totalFound = sorted.length;
+      const trimmedQ = searchQuery.trim();
+      const mobileBanner = document.getElementById('mobileSearchBanner');
+      const mobileSummary = document.getElementById('mobileSearchSummary');
+
+      if (trimmedQ) {
+        counter.textContent = `搜尋「${trimmedQ}」找到 ${totalFound} 間地點`;
+        if (mobileBanner && mobileSummary) {
+          mobileBanner.classList.remove('hidden');
+          mobileSummary.textContent = `搜尋「${trimmedQ}」共 ${totalFound} 筆結果`;
+        }
+      } else {
+        counter.textContent = `顯示 ${totalFound} 間地點（餐廳/景點 ${dineInItems.length} 間・夜市/特色小吃 ${nightMarketItems.length} 攤）`;
+        if (mobileBanner) {
+          mobileBanner.classList.add('hidden');
+        }
+      }
+
+      emptyState.classList.toggle('hidden', totalFound > 0);
+    }
+
+    function bindFavoriteButtons(container) {
+      if (!container) return;
+      container.querySelectorAll('.fav-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = btn.getAttribute('data-fav-id');
+          toggleFavorite(id);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. 隨機抽籤與收藏清單彈窗
+    // =========================================================================
+    const RANDOM_PICK_MESSAGES = [
+      '🍜 胃已經點頭了，這家就別客氣！',
+      '🐾 Tabi 都幫你選好了，還不出發嗎？',
+      '😋 不是選擇困難，是每一家都很可以！',
+      '🎉 今日份的小確幸，請趁熱享用！',
+      '🥢 筷子準備好了，你的美食冒險也開始了！',
+      '🤤 看到這裡，肚子是不是有自己的想法了？',
+      '✨ 命運說：今天的熱量就交給幸福吧！',
+      '🐱 好運正在上桌，記得留點胃給驚喜！',
+      '🚶‍♀️ 別猶豫啦，美味就在前方等你！',
+      '🍡 這不是巧合，是美食宇宙的安排！',
+      '💛 今天也要把自己餵得開開心心！',
+      '🎲 抽都抽到了，這趟美味行程不能取消！'
+    ];
+    let lastRandomPickMessage = '';
+
+    function pickRandomRestaurant() {
+      // 骰子抽選固定使用完整店家資料庫，不受目前搜尋、分類或篩選條件影響。
+      const candidates = RESTAURANTS;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      const availableMessages = RANDOM_PICK_MESSAGES.filter((message) => message !== lastRandomPickMessage);
+      const pickMessage = availableMessages[Math.floor(Math.random() * availableMessages.length)];
+      lastRandomPickMessage = pickMessage;
+      currentRandomItem = picked;
+
+      const card = document.getElementById('randomPickCard');
+      const mapLink = document.getElementById('randomMapLink');
+      if (card && picked) {
+        const status = getOpenStatus(picked);
+        card.innerHTML = `
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-3xl">${picked.emoji}</span>
+            <div>
+              <h4 class="font-display font-black text-base text-tano-wood">${escapeHtml(picked.name)}</h4>
+              <span class="text-xs font-bold text-amber-600">⭐ ${picked.rating.toFixed(1)}</span>
+              <span class="ml-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full border ${status.badgeClass}">${escapeHtml(status.label)}</span>
+            </div>
+          </div>
+          <p class="text-xs text-tano-ink mb-1.5">😋 ${escapeHtml(picked.signature)}</p>
+          <p class="text-xs text-tano-woodLight">📍 ${escapeHtml(picked.address)}</p>
+          <p class="text-[11px] text-tano-amberDark font-bold mt-2">${escapeHtml(pickMessage)}</p>
+        `;
+      }
+      if (mapLink && picked) {
+        mapLink.href = picked.mapUrl;
+      }
+      document.getElementById('randomModal').classList.remove('hidden');
+    }
+
+    function renderFavoritesModal() {
+      const body = document.getElementById('favoritesListBody');
+      if (!body) return;
+
+      if (favoriteIds.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-8 text-sm text-tano-woodLight">
+            <div class="text-3xl mb-2">🤍</div>
+            目前還沒有收藏任何店家喔！點選卡片上的「收藏」就能加入清單。
+          </div>
+        `;
+        return;
+      }
+
+      const items = favoriteIds
+        .map((id) => RESTAURANTS.find((r) => r.id === id))
+        .filter(Boolean);
+
+      body.innerHTML = items.map((item) => `
+        <div class="bg-white border border-tano-softBorder rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-tano-wood truncate">${item.emoji} ${escapeHtml(item.name)}</div>
+            <div class="text-xs text-tano-woodLight truncate">${escapeHtml(item.address)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-teal-700 px-2.5 py-1 rounded-xl bg-teal-50">地圖</a>
+            <button type="button" data-fav-id="${escapeHtml(item.id)}" class="fav-toggle-btn text-xs font-bold text-rose-600 px-2.5 py-1 rounded-xl bg-rose-50 cursor-pointer">移除</button>
+          </div>
+        </div>
+      `).join('');
+
+      bindFavoriteButtons(body);
+    }
+
+    // =========================================================================
+    // 7. 初始化與事件綁定
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const totalEl = document.getElementById('totalCountDisplay');
+      if (totalEl) totalEl.textContent = String(RESTAURANTS.length);
+
+      loadFavorites();
+      renderCategoryTabs();
+      syncNightMarketSubTabs();
+      renderRanking();
+      renderRestaurants();
+
+      // 各夜市分類選擇器點擊事件
+      document.querySelectorAll('.nm-subtab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeNightMarketGroup = btn.getAttribute('data-nm-filter') || 'all';
+          syncNightMarketSubTabs();
+          renderRestaurants();
+        });
+      });
+
+      // 排行榜分頁切換
+      document.getElementById('rankTabPopular').addEventListener('click', () => {
+        rankingMode = 'popular';
+        renderRanking();
+      });
+      document.getElementById('rankTabStreet').addEventListener('click', () => {
+        rankingMode = 'street';
+        renderRanking();
+      });
+      document.getElementById('rankTabSouvenir').addEventListener('click', () => {
+        rankingMode = 'souvenir';
+        renderRanking();
+      });
+
+      // 搜尋輸入框（手機版輸入或送出搜尋時，自動捲動到搜尋結果區方便直接看到）
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      let lastMobileScrollTime = 0;
+
+      const scrollToSearchResultsOnMobile = (force = false) => {
+        if (window.innerWidth >= 768) return;
+        const anchor = document.getElementById('searchResultAnchor');
+        if (!anchor) return;
+        const now = Date.now();
+        if (!force && now - lastMobileScrollTime < 900) return;
+        lastMobileScrollTime = now;
+
+        const rect = anchor.getBoundingClientRect();
+        if (force || rect.top > 180) {
+          anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+        renderRestaurants();
+        if (searchQuery.trim().length > 0) {
+          scrollToSearchResultsOnMobile(false);
+        }
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          renderRestaurants();
+          scrollToSearchResultsOnMobile(true);
+          searchInput.blur();
+        }
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderRestaurants();
+      });
+
+      // 排序與重設
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderRestaurants();
+      });
+
+      const resetAll = () => {
+        activeCategory = 'all';
+        activeNightMarketGroup = 'all';
+        searchQuery = '';
+        sortBy = 'default';
+        searchInput.value = '';
+        document.getElementById('sortSelect').value = 'default';
+        clearSearchBtn.classList.add('hidden');
+        renderCategoryTabs();
+        syncNightMarketSubTabs();
+        renderRestaurants();
+      };
+
+      document.getElementById('btnResetAll').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      // 隨機抽籤彈窗
+      document.getElementById('btnRandomPick').addEventListener('click', pickRandomRestaurant);
+      document.getElementById('btnSpinAgain').addEventListener('click', pickRandomRestaurant);
+      document.getElementById('closeRandomModal').addEventListener('click', () => {
+        document.getElementById('randomModal').classList.add('hidden');
+      });
+
+      // 收藏清單彈窗
+      document.getElementById('btnOpenFavorites').addEventListener('click', () => {
+        renderFavoritesModal();
+        document.getElementById('favoritesModal').classList.remove('hidden');
+      });
+      document.getElementById('closeFavoritesModal').addEventListener('click', () => {
+        document.getElementById('favoritesModal').classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
